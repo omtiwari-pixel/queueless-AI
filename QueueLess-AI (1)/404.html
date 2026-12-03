@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B95DA">
+<title>Page Not Found | QueueLess AI</title>
+<meta name="description" content="The requested page could not be found. Head back to the QueueLess AI homepage.">
+<meta name="robots" content="noindex, follow">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  .ql-not-found{min-height:100vh;display:grid;place-items:center;padding:56px 20px;background:var(--bg,#0B0E14)}
+  .ql-404-card{width:min(560px,100%);text-align:center;background:var(--bg-white,#fff);border:1px solid var(--border,#e5e5e5);border-radius:22px;padding:48px 34px;box-shadow:0 18px 50px rgba(0,0,0,.12)}
+  .ql-404-code{display:inline-grid;place-items:center;min-width:92px;height:44px;padding:0 18px;border-radius:999px;background:var(--accent-light,#eaf6fd);color:var(--accent-dark,#0B95DA);font:800 15px/1 sans-serif;letter-spacing:.12em}
+  .ql-404-card h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:18px 0 12px;color:var(--text-1,#1a1a2e)}
+  .ql-404-card p{max-width:440px;margin:0 auto;color:var(--text-2,#555);line-height:1.7}
+  .ql-404-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .ql-404-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none}
+  .ql-404-actions .primary{background:var(--accent,#0B95DA);color:#fff}
+  .ql-404-actions .secondary{background:transparent;color:var(--text-1,#1a1a2e);border:1px solid var(--border-md,#ccc)}
+</style>
+<script>
+  // Static hosts that cannot rewrite unknown paths to index.html land here.
+  // Stash the requested path and hand it to the router on the home page,
+  // so /pricing still opens the pricing page instead of dead-ending.
+  (function () {
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    var known = ['/how-it-works','/venues','/live-demo','/impact','/why-queueless',
+                 '/pricing','/accessibility','/faq','/contact'];
+    if (known.indexOf(path) !== -1) {
+      try { sessionStorage.setItem('ql_route', path); } catch (e) {}
+      location.replace('/');
+    }
+  })();
+</script>
+</head>
+<body>
+<main class="ql-not-found">
+  <section class="ql-404-card" aria-labelledby="not-found-title">
+    <span class="ql-404-code">404</span>
+    <h1 id="not-found-title">Page not found</h1>
+    <p>This page doesn't exist. QueueLess AI is a single-page app — everything lives on the homepage.</p>
+    <div class="ql-404-actions">
+      <a class="primary" href="/">Go to homepage</a>
+      <a class="secondary" href="/#demo">Try the live demo</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

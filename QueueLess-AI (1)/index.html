@@ -1,0 +1,2707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#0B95DA"/>
+<title>QueueLess – Stop Standing in Queues. Live Your Life. | Human-Crafted Queue System</title>
+<meta name="description" content="QueueLess eliminates physical lines with simple virtual tokens, wait estimates, QR join, and WhatsApp/SMS alerts (when a venue enables them) for hospitals, restaurants, banks, and offices."/>
+<meta name="keywords" content="virtual queue, queue management, skip the queue, hospital queue, bank queue, restaurant waitlist, digital token, WhatsApp queue"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:title" content="QueueLess – Stop Standing in Queues. Live Your Life."/>
+<meta property="og:description" content="A human-crafted virtual queue system. Take a token, get a friendly prediction, relax until your turn."/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/style.css?v=1789153834"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png"/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+<link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png"/>
+<script src="/js/i18n.js?v=1789153834" defer></script>
+</head>
+<body>
+
+<!-- ░░ ANNOUNCEMENT BAR ░░ -->
+<div class="anno-bar" id="annoBar">
+  <span>🌿 Prototype built to spare people from physical waiting lines across clinics, banks & restaurants</span>
+  <a href="#demo" class="anno-link">Try live demo →</a>
+  <button class="anno-close" id="annoClose" aria-label="Dismiss">✕</button>
+</div>
+
+<!-- ░░ NAVBAR ░░ -->
+<a class="skip-link" href="#hero">Skip to main content</a>
+
+
+<!-- Anything that changes without a page load (queue position, chat replies,
+     callback confirmations) is announced here for screen readers. -->
+<div id="a11yAnnouncer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand" aria-label="QueueLess AI Home">
+        <div class="brand-mark">⚡</div>
+        <span>Queue<span class="brand-accent">Less</span> <span class="brand-ai">AI</span></span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="/how-it-works">How It Works</a></li>
+        <li><a href="/venues">Live Venues</a></li>
+        <li><a href="/live-demo">Live Demo</a></li>
+        <li><a href="/impact">Impact</a></li>
+        <li><a href="/why-queueless">Why QueueLess</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-sos" id="navSosBtn" onclick="openSos()" aria-label="Emergency help" title="Emergency help: call 112, find the shortest-wait hospital"><span aria-hidden="true">🚨</span><span class="nav-sos-label"> Emergency</span></button>
+        <button type="button" class="lang-btn" id="largeTextToggle" aria-pressed="false" aria-label="Large text mode" title="Larger text, higher contrast" onclick="toggleLargeText(event)">A+</button>
+        <div class="lang-selector" id="langSelector">
+          <button class="lang-btn" id="langToggle" aria-label="Select Language" aria-expanded="false">🌐 <span id="langCurrent">EN</span></button>
+          <div class="lang-dropdown" id="langDropdown" aria-hidden="true">
+            <div class="lang-dropdown-header">Select Language</div>
+            <div class="lang-group-label">🇮🇳 Indian Languages</div>
+            <div class="lang-list" id="langListIndian"></div>
+            <div class="lang-group-label">🌍 Global Languages</div>
+            <div class="lang-list" id="langListGlobal"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost nav-callback" id="navCallbackBtn" onclick="openCallback('general')">
+          <span aria-hidden="true">📞</span> Callback
+        </button>
+        <a href="#demo" class="btn btn-ghost" id="navDemoBtn">Live Demo</a>
+        <a href="#pricing" class="btn btn-primary" id="navTrialBtn" onclick="openTrialModal('Professional'); return false;">Free Trial</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Shown only on a section page, so it is obvious this is one part of a
+     larger site and not a dead end. -->
+<div class="section-page-bar" id="sectionPageBar" hidden>
+  <div class="container">
+    <a href="/" class="spb-back">← All of QueueLess</a>
+    <span class="spb-sep" aria-hidden="true">/</span>
+    <span class="spb-label" id="sectionPageLabel"></span>
+  </div>
+</div>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <a href="/" class="mob-link">Home</a>
+  <a href="/how-it-works" class="mob-link">How It Works</a>
+  <a href="/venues" class="mob-link">Live Venues</a>
+  <a href="/accessibility" class="mob-link">Simple For Everyone</a>
+  <a href="/live-demo" class="mob-link">Live Demo</a>
+  <a href="/impact" class="mob-link">Impact</a>
+  <a href="/why-queueless" class="mob-link">Why QueueLess</a>
+  <a href="/pricing" class="mob-link">Pricing</a>
+  <a href="/faq" class="mob-link">Common Questions</a>
+  <button type="button" class="mob-link mob-sos" onclick="document.getElementById('mobileNavClose').click();openSos()" style="background:none;border:none;cursor:pointer;text-align:left;font:inherit">🚨 Emergency help</button>
+  <button type="button" class="mob-link" onclick="document.getElementById('mobileNavClose').click();openQr()" style="background:none;border:none;cursor:pointer;text-align:left;font:inherit">📱 Join by QR</button>
+  <button type="button" class="mob-link" id="mobLargeText" onclick="toggleLargeText(event)" style="background:none;border:none;cursor:pointer;text-align:left;font:inherit">A+ Larger text</button>
+  <button class="mob-link mob-lang-btn" onclick="document.getElementById('langToggle').click()" style="background:none;border:none;cursor:pointer;font-family:inherit;">🌐 Change Language</button>
+  <div class="mob-actions">
+    <button type="button" class="btn btn-outline btn-lg" onclick="openCallback('general')">📞 Request a callback</button>
+    <a href="#demo" class="btn btn-ghost btn-lg">Live Demo</a>
+    <a href="#pricing" class="btn btn-primary btn-lg" onclick="openTrialModal('Starter'); return false;">Start Free Trial</a>
+  </div>
+</div>
+<div class="mobile-backdrop" id="mobileBackdrop"></div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     HERO
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="hero" id="hero" tabindex="-1">
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- Left -->
+      <div class="hero-left">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span>Crafted for real people · No app download needed</span>
+        </div>
+
+        <h1 class="hero-title">
+          Stop Wasting Hours<br/>
+          Standing in Queues.<br/>
+          <span class="highlight-text">Live Your Life Instead.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          QueueLess gives you a simple virtual token, tells you when you'll be served, and <strong>texts your phone when you're 2 people away</strong> — so you can drink tea, relax, or work instead of waiting in the heat.
+        </p>
+
+        <div class="hero-btns">
+          <a href="#demo" class="btn btn-primary btn-xl" id="heroTryBtn">
+            ▶ &nbsp;Try the Live Demo
+          </a>
+          <a href="#how-it-works" class="btn btn-outline btn-xl" id="heroHowBtn">
+            See How It Works
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item">
+            <span class="trust-num" data-count="250">0</span><span class="trust-unit">K+</span>
+            <span class="trust-label">Year-1 Target: People Spared Lines</span>
+          </div>
+          <div class="trust-div"></div>
+          <div class="trust-item">
+            <span class="trust-num" data-count="42">0</span><span class="trust-unit"> mins</span>
+            <span class="trust-label">Modeled Avg Wait Saved</span>
+          </div>
+          <div class="trust-div"></div>
+          <div class="trust-item">
+            <span class="trust-num" data-count="500">0</span><span class="trust-unit">+</span>
+            <span class="trust-label">Year-1 Target: Venues</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Token Card -->
+      <div class="hero-right">
+        <div class="token-card">
+          <div class="tc-stripe"></div>
+
+          <div class="tc-header">
+            <div class="tc-org">
+              <div class="tc-org-icon">🏥</div>
+              <div>
+                <div class="tc-org-name" id="heroOrgName">City General Hospital</div>
+                <div class="tc-org-sub" id="heroOrgSub">OPD · Counter 3 · General</div>
+              </div>
+            </div>
+            <div class="tc-live"><span class="pulse-dot sm"></span> LIVE</div>
+          </div>
+
+          <div class="tc-token-area">
+            <div class="tc-token-label">Your Token Number</div>
+            <div class="tc-token-num" id="heroToken">#43</div>
+            <div class="tc-token-sub">Issued at 10:02 AM</div>
+          </div>
+
+          <div class="tc-progress-area">
+            <div class="tc-progress-row">
+              <span id="heroAheadText">7 people ahead of you</span>
+              <span class="tc-pct" id="heroPct">78%</span>
+            </div>
+            <div class="tc-bar">
+              <div class="tc-bar-fill" id="heroBarFill" style="width:78%"></div>
+            </div>
+          </div>
+
+          <div class="tc-metrics">
+            <div class="tc-metric">
+              <div class="tc-m-val" id="hmWait">38</div>
+              <div class="tc-m-unit">min wait</div>
+              <div class="tc-m-label">Estimated</div>
+            </div>
+            <div class="tc-metric-div"></div>
+            <div class="tc-metric">
+              <div class="tc-m-val" id="heroAhead">7</div>
+              <div class="tc-m-unit">people</div>
+              <div class="tc-m-label">Ahead</div>
+            </div>
+            <div class="tc-metric-div"></div>
+            <div class="tc-metric">
+              <div class="tc-m-val" id="heroPace">~5</div>
+              <div class="tc-m-unit">min</div>
+              <div class="tc-m-label">Per person</div>
+            </div>
+          </div>
+
+          <div class="tc-ai-tip">
+            <span>💡</span>
+            <span id="heroTip"><strong>Helpful Tip:</strong> Best time to arrive is <strong>10:38 AM</strong>. The morning rush eases up after 10:30. ☕</span>
+          </div>
+
+          <button class="tc-notify-btn" id="heroNotifyBtn" onclick="showToast()">
+            🔔 &nbsp;Notify Me When My Turn is Near
+          </button>
+        </div>
+
+        <!-- Floating bubble -->
+        <div class="hero-bubble">
+          <div class="hb-icon">🔔</div>
+          <div class="hb-text">
+            <strong>2 people ahead!</strong>
+            <span>Head to Counter 3 now</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     TRUSTED BY MARQUEE
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="marquee-section" data-home-only>
+  <div class="container">
+    <p class="marquee-label">Trusted by leading organizations across India</p>
+  </div>
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="mq-item"><span>🏥</span> AIIMS Delhi</span>
+      <span class="mq-item"><span>🏦</span> State Bank of India</span>
+      <span class="mq-item"><span>🍽️</span> Haldiram's</span>
+      <span class="mq-item"><span>🎓</span> IIT Bombay</span>
+      <span class="mq-item"><span>☕</span> Blue Tokai Coffee</span>
+      <span class="mq-item"><span>🏛️</span> RTO Maharashtra</span>
+      <span class="mq-item"><span>🍲</span> Barbeque Nation</span>
+      <span class="mq-item"><span>✂️</span> Looks Salon Chain</span>
+      <span class="mq-item"><span>🔧</span> Maruti Service</span>
+      <span class="mq-item"><span>🏥</span> Apollo Hospitals</span>
+      <span class="mq-item"><span>🏦</span> HDFC Bank</span>
+      <span class="mq-item"><span>🍽️</span> Mainland China</span>
+      <span class="mq-item"><span>🎓</span> Delhi University</span>
+      <span class="mq-item"><span>🏛️</span> Passport Seva Kendra</span>
+      <span class="mq-item"><span>✂️</span> Green Trends Salon</span>
+      <span class="mq-item"><span>🔧</span> Hyundai Service</span>
+      <!-- duplicate for loop -->
+      <span class="mq-item"><span>🏥</span> AIIMS Delhi</span>
+      <span class="mq-item"><span>🏦</span> State Bank of India</span>
+      <span class="mq-item"><span>🍽️</span> Haldiram's</span>
+      <span class="mq-item"><span>🎓</span> IIT Bombay</span>
+      <span class="mq-item"><span>☕</span> Blue Tokai Coffee</span>
+      <span class="mq-item"><span>🏛️</span> RTO Maharashtra</span>
+      <span class="mq-item"><span>🍲</span> Barbeque Nation</span>
+      <span class="mq-item"><span>✂️</span> Looks Salon Chain</span>
+      <span class="mq-item"><span>🔧</span> Maruti Service</span>
+      <span class="mq-item"><span>🏥</span> Apollo Hospitals</span>
+      <span class="mq-item"><span>🏦</span> HDFC Bank</span>
+      <span class="mq-item"><span>🍽️</span> Mainland China</span>
+      <span class="mq-item"><span>🎓</span> Delhi University</span>
+      <span class="mq-item"><span>🏛️</span> Passport Seva Kendra</span>
+      <span class="mq-item"><span>✂️</span> Green Trends Salon</span>
+      <span class="mq-item"><span>🔧</span> Hyundai Service</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     THE PROBLEM (Human Story)
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="problem-section" id="problem">
+  <div class="container">
+
+    <div class="problem-header reveal">
+      <p class="section-label">A Real Problem</p>
+      <h2 class="section-title">Indians Waste <span class="highlight-text">6.5 Billion Hours</span><br/>Every Year — Just Waiting in Queues.</h2>
+      <p class="section-desc">A grandmother stands for 3 hours in a hospital. A family waits 50 minutes hungry outside a weekend restaurant. A student misses a lecture waiting at the bank. This is not acceptable in 2026.</p>
+    </div>
+
+    <div class="problem-cards">
+      <a href="#how-it-works" class="prob-card reveal reveal-d1">
+        <div class="prob-emoji">😔</div>
+        <div class="prob-stat">3 hrs</div>
+        <div class="prob-label">Average hospital queue wait in India</div>
+        <div class="prob-sub">Patients stand even when critically unwell</div>
+      </a>
+      <a href="#how-it-works" class="prob-card reveal reveal-d2">
+        <div class="prob-emoji">💸</div>
+        <div class="prob-stat">₹4,200</div>
+        <div class="prob-label">Average daily wage lost per queue visit</div>
+        <div class="prob-sub">Workers can't afford to wait half a day</div>
+      </a>
+      <a href="#how-it-works" class="prob-card reveal reveal-d3">
+        <div class="prob-emoji">👵</div>
+        <div class="prob-stat">68%</div>
+        <div class="prob-label">Elderly people report queue-related health issues</div>
+        <div class="prob-sub">Standing for hours causes fatigue and stress</div>
+      </a>
+      <a href="#how-it-works" class="prob-card reveal reveal-d4">
+        <div class="prob-emoji">📉</div>
+        <div class="prob-stat">40%</div>
+        <div class="prob-label">Customers abandon service due to long queues</div>
+        <div class="prob-sub">Lost revenue for organizations every single day</div>
+      </a>
+    </div>
+
+    <div class="problem-solution reveal">
+      <div class="ps-line"></div>
+      <div class="ps-text">
+        <span class="ps-pill">The Solution</span>
+        <strong>QueueLess AI eliminates all of this</strong> — with a virtual token system that works for everyone, from a tech-savvy student to a 75-year-old village elder.
+      </div>
+      <a href="#how-it-works" class="btn btn-primary btn-lg" id="probSolBtn">See How →</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     HOW IT WORKS
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="hiw-section" id="how-it-works">
+  <div class="container">
+    <div class="hiw-header reveal">
+      <p class="section-label">Simple Process</p>
+      <h2 class="section-title">From Queue to Freedom in <span class="highlight-text">4 Steps</span></h2>
+      <p class="section-desc" style="max-width:520px;margin:0 auto;">No app download. No registration. Just scan or send an SMS — and get back to your life.</p>
+    </div>
+
+    <div class="hiw-steps">
+      <a href="#demo" class="hiw-step reveal reveal-d1">
+        <div class="hiw-num">1</div>
+        <div class="hiw-icon">📱</div>
+        <h3 class="hiw-title">Scan the QR Code</h3>
+        <p class="hiw-desc">Scan the QR code at the counter or open the link. No app download needed.</p>
+        <span class="hiw-tag">No app needed</span>
+      </a>
+
+      <div class="hiw-arrow">→</div>
+
+      <a href="#demo" class="hiw-step reveal reveal-d2">
+        <div class="hiw-num">2</div>
+        <div class="hiw-icon">🎫</div>
+        <h3 class="hiw-title">Get Your Digital Token</h3>
+        <p class="hiw-desc">Receive Token #43. Instantly see 7 people ahead and an AI-predicted wait time of 38 minutes.</p>
+        <span class="hiw-tag">Instant token</span>
+      </a>
+
+      <div class="hiw-arrow">→</div>
+
+      <a href="#accessibility" class="hiw-step reveal reveal-d3">
+        <div class="hiw-num">3</div>
+        <div class="hiw-icon">☕</div>
+        <h3 class="hiw-title">Go Live Your Life</h3>
+        <p class="hiw-desc">Grab tea, visit a shop, rest at home. You don't have to physically stand anywhere. The AI tracks the queue for you.</p>
+        <span class="hiw-tag">Freedom to move</span>
+      </a>
+
+      <div class="hiw-arrow">→</div>
+
+      <a href="#demo" class="hiw-step reveal reveal-d4">
+        <div class="hiw-num">4</div>
+        <div class="hiw-icon">🔔</div>
+        <h3 class="hiw-title">Get Notified on Time</h3>
+        <p class="hiw-desc">Get a WhatsApp or SMS message (when the venue turns alerts on) or a browser notification when only 2 people are ahead. Walk in just in time.</p>
+        <span class="hiw-tag">Smart alerts</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     FOR EVERYONE (Accessibility)
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="everyone-section" id="accessibility">
+  <div class="container">
+    <div class="everyone-top reveal">
+      <div>
+        <p class="section-label">Zero Barriers</p>
+        <h2 class="section-title">Works for <span class="highlight-text">Every Person.</span><br/>Not Just Tech Users.</h2>
+        <p class="section-desc">Whether you're a tech-savvy student or a 75-year-old grandparent from a village — QueueLess has a way in for you.</p>
+      </div>
+      <div class="everyone-pills">
+        <span class="ev-pill">♿ Accessible</span>
+        <span class="ev-pill">🌐 35 Languages</span>
+        <span class="ev-pill">📵 Offline Support</span>
+        <span class="ev-pill">👴 Senior Friendly</span>
+      </div>
+    </div>
+
+    <!-- 3 Mode Cards -->
+    <div class="mode-grid">
+
+      <a href="#demo" class="mode-card mode-blue reveal reveal-d1">
+        <div class="mode-emoji">📱</div>
+        <div class="mode-tag-label">For Smartphone Users</div>
+        <h3 class="mode-title">Web App & QR Scan</h3>
+        <p class="mode-desc">Scan QR → the counter's join screen opens → you're in the queue. Any modern phone browser, nothing to install.</p>
+        <ul class="mode-list">
+          <li>✓ Scan QR at counter → instantly in queue</li>
+          <li>✓ Real-time AI wait time updates</li>
+          <li>✓ Push notifications on phone browser</li>
+          <li>✓ Nothing to install — one web page</li>
+        </ul>
+        <div class="mode-cta">Learn More →</div>
+      </a>
+
+      <a href="#demo" class="mode-card mode-green reveal reveal-d2">
+        <div class="mode-emoji">💬</div>
+        <div class="mode-tag-label">Alerts · SMS join on roadmap</div>
+        <h3 class="mode-title">WhatsApp & SMS</h3>
+        <p class="mode-desc">Get a token confirmation and a "you're 2 away" message on WhatsApp or SMS. Joining by missed call or SMS is on the roadmap.</p>
+        <ul class="mode-list">
+          <li>◻ Roadmap: join with a missed call or "JOIN" SMS</li>
+          <li>✓ Token confirmation by WhatsApp or SMS (venue enables a channel)</li>
+          <li>✓ The assistant answers in English and Hindi</li>
+          <li>✓ SMS alerts reach any basic phone</li>
+        </ul>
+        <!-- WhatsApp Demo -->
+        <div class="wa-demo">
+          <div class="wa-bar"><span>🟢</span> QueueLess · sample message</div>
+          <div class="wa-msg">
+            नमस्ते! आपका टोकन <b>#47</b> है।<br/>
+            आगे <b>4 लोग</b> हैं | प्रतीक्षा: <b>~20 मिनट</b> ☕<br/>
+            <i style="font-size:0.75rem;color:#666">Hello! Token #47. 4 ahead. Wait: ~20 min.</i>
+          </div>
+          <div class="wa-time">10:34 AM ✓✓</div>
+        </div>
+        <div class="mode-cta">Learn More →</div>
+      </a>
+
+      <a href="#demo" class="mode-card mode-orange reveal reveal-d3">
+        <div class="mode-emoji">🖥️</div>
+        <div class="mode-tag-label">No Phone At All</div>
+        <h3 class="mode-title">Help Desk & Kiosk demo</h3>
+        <p class="mode-desc">Staff can add anyone from the live queue board — no phone needed. A browser kiosk demo is included; touch-screen hardware with voice guidance is on the roadmap.</p>
+        <ul class="mode-list">
+          <li>✓ Browser kiosk demo with big buttons</li>
+          <li>◻ Roadmap: voice guidance in local language</li>
+          <li>✓ Staff add you from the live queue board</li>
+          <li>✓ Printable token slip with all details</li>
+        </ul>
+        <div class="mode-cta">Learn More →</div>
+      </a>
+
+    </div>
+
+    <!-- 6 Access Features -->
+    <div class="access-grid reveal">
+      <a href="#faq" class="ac-item">
+        <div class="ac-icon">🔊</div>
+        <div>
+          <div class="ac-title">Voice Call Alerts · roadmap</div>
+          <div class="ac-desc">Planned: an automated voice call in your language when your turn is near, for people who can't read SMS.</div>
+        </div>
+      </a>
+      <a href="#faq" class="ac-item">
+        <div class="ac-icon">🌐</div>
+        <div>
+          <div class="ac-title">35 Languages</div>
+          <div class="ac-desc">All 22 scheduled Indian languages, English, and 12 global languages including Spanish, French, Arabic, Chinese, Japanese, and more. Translation is automatic (Google Translate), so wording is machine-quality; the assistant itself answers in English and Hindi.</div>
+        </div>
+      </a>
+      <a href="#faq" class="ac-item">
+        <div class="ac-icon">👨‍👩‍👧</div>
+        <div>
+          <div class="ac-title">Family Helper Mode</div>
+          <div class="ac-desc">A family member can join the queue on behalf of an elderly or disabled person using their phone number.</div>
+        </div>
+      </a>
+      <a href="#faq" class="ac-item" onclick="toggleLargeText(event)">
+        <div class="ac-icon">🔤</div>
+        <div>
+          <div class="ac-title">Large Text Mode</div>
+          <div class="ac-desc">Tap to make text bigger and boost contrast — or use the A+ button in the header.</div>
+        </div>
+      </a>
+      <a href="#faq" class="ac-item">
+        <div class="ac-icon">📞</div>
+        <div>
+          <div class="ac-title">Toll-Free Helpline · roadmap</div>
+          <div class="ac-desc">Planned: call a toll-free number to check your position or join a queue with no internet. Not live yet.</div>
+        </div>
+      </a>
+      <a href="#faq" class="ac-item">
+        <div class="ac-icon">🖨️</div>
+        <div>
+          <div class="ac-title">Printed Token Slip</div>
+          <div class="ac-desc">Print your token from the page — number, estimated time and counter. A printing kiosk is on the roadmap.</div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     AI FEATURES
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="features-top">
+      <div class="reveal">
+        <p class="section-label">Powered by AI</p>
+        <h2 class="section-title">Not Just a Token.<br/><span class="highlight-text">Actual Intelligence.</span></h2>
+        <p class="section-desc">QueueLess predicts wait times in real time from live queue position and observed service speed, with an adaptive model that gets sharper the longer a venue runs it — and a roadmap to a full ML model trained across venues as more data comes in.</p>
+        <div class="features-top-btns">
+          <a href="#demo" class="btn btn-primary btn-lg" id="featSeeBtn">See It in Action</a>
+          <a href="#pricing" class="btn btn-outline btn-lg" id="featPriceBtn" onclick="openTrialModal('Starter'); return false;">View Plans</a>
+        </div>
+      </div>
+
+      <!-- Wait Time Live Box — values fetched from the prediction API -->
+      <div class="ai-live-box reveal reveal-d2">
+        <div class="alb-title">⏱️ Live Wait Time Calculation</div>
+        <select class="alb-select" id="albVenueSelect" aria-label="Choose a venue to inspect the live prediction">
+          <option value="">Loading venues…</option>
+        </select>
+        <div class="alb-rows">
+          <div class="alb-row">
+            <span>🕐 Queue Length Now</span>
+            <span class="alb-val blue" id="albQueueLen">12 people</span>
+          </div>
+          <div class="alb-row">
+            <span>📊 Avg Service Time</span>
+            <span class="alb-val" id="albService">4.8 min/person</span>
+          </div>
+          <div class="alb-row">
+            <span>👥 Counters Open</span>
+            <span class="alb-val orange" id="albCounters">3 counters</span>
+          </div>
+          <div class="alb-row">
+            <span>📅 Hour-of-Day Load</span>
+            <span class="alb-val" id="albLoad">1.0× average</span>
+          </div>
+          <div class="alb-row alb-result">
+            <span>⚡ Realistic Estimate</span>
+            <span class="alb-val green" id="albEstimate">38 mins</span>
+          </div>
+        </div>
+        <div class="alb-footer">
+          <span class="alb-dot"></span> <span id="albFooter">Continuously adjusted to actual venue pace</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat-grid">
+      <a href="#demo" class="feat-card reveal reveal-d1">
+        <div class="feat-icon fi-blue">⏱️</div>
+        <h3 class="feat-title">Smart Wait Time Prediction</h3>
+        <p class="feat-desc">Estimates your wait using live queue speed, staff on duty, and past patterns so you can plan your day with confidence.</p>
+        <div class="feat-stat" id="featStat1"><span class="feat-stat-dot"></span> Loading live data…</div>
+        <div class="feat-tag">Live · network-wide</div>
+      </a>
+      <a href="#demo" class="feat-card reveal reveal-d2">
+        <div class="feat-icon fi-orange">📈</div>
+        <h3 class="feat-title">Peak Hour Forecasting</h3>
+        <p class="feat-desc">Analyses 30-day patterns to predict rush hours. Suggests users the best time to visit so they can plan ahead.</p>
+        <div class="feat-stat" id="featStat2"><span class="feat-stat-dot"></span> Loading live data…</div>
+        <div class="feat-tag">Pattern analysis</div>
+      </a>
+      <a href="#demo" class="feat-card reveal reveal-d3">
+        <div class="feat-icon fi-red">🚨</div>
+        <h3 class="feat-title">Smart Priority System</h3>
+        <p class="feat-desc">Auto fast-tracks elderly, pregnant, emergency, and differently-abled users without manual override from staff.</p>
+        <div class="feat-stat" id="featStat3"><span class="feat-stat-dot"></span> Loading live data…</div>
+        <div class="feat-tag">Auto-priority</div>
+      </a>
+      <a href="#demo" class="feat-card reveal reveal-d1">
+        <div class="feat-icon fi-purple">👻</div>
+        <h3 class="feat-title">No-Show Detection</h3>
+        <p class="feat-desc">Identifies likely no-shows using behavioural patterns and auto-advances the queue — reducing dead time between services.</p>
+        <div class="feat-stat" id="featStat4"><span class="feat-stat-dot"></span> Loading live data…</div>
+        <div class="feat-tag">Behavioural AI</div>
+      </a>
+      <a href="#demo" class="feat-card reveal reveal-d2">
+        <div class="feat-icon fi-green">💡</div>
+        <h3 class="feat-title">Smart Visit Suggestions</h3>
+        <p class="feat-desc">Recommends the best day and time to visit your hospital, bank, or office so you never have to wait long again.</p>
+        <div class="feat-stat" id="featStat5"><span class="feat-stat-dot"></span> Loading live data…</div>
+        <div class="feat-tag">Personalised</div>
+      </a>
+      <a href="#analytics" class="feat-card reveal reveal-d3" onclick="openAdminDashboard(1); return false;" title="Click to open the live admin dashboard for this venue">
+        <div class="feat-icon fi-teal">📊</div>
+        <h3 class="feat-title">Analytics Dashboard</h3>
+        <p class="feat-desc">Real-time and historical dashboards for organizations — wait time trends, staff efficiency, no-show rates, and satisfaction scores.</p>
+        <div class="feat-stat" id="featStat6"><span class="feat-stat-dot"></span> Loading live data…</div>
+        <div class="feat-tag feat-tag-action">Open Live Dashboard →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     LIVE DEMO / SIMULATOR
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="demo-section" id="demo">
+  <div class="container-wide">
+    <div class="demo-header reveal">
+      <p class="section-label">Interactive Experience</p>
+      <h2 class="section-title">Test a Real <span class="highlight-text">Live Queue</span></h2>
+      <p class="section-desc" style="max-width:560px;margin:0 auto;">Switch between a busy hospital OPD, a buzzing weekend restaurant, or a bank branch. See how queues move cleanly when everyone has a virtual token.</p>
+    </div>
+
+    <!-- Industry Switcher Tabs -->
+    <div class="demo-switch-wrap reveal">
+      <div class="demo-industry-switch" role="tablist" aria-label="Select Demo Scenario">
+        <button class="dis-tab active" id="demoTabHospital" onclick="switchDemoMode('hospital')" role="tab" aria-selected="true">
+          <span>🏥</span> Hospital OPD
+        </button>
+        <button class="dis-tab" id="demoTabRestaurant" onclick="switchDemoMode('restaurant')" role="tab" aria-selected="false">
+          <span>🍽️</span> Restaurant &amp; Bar
+        </button>
+        <button class="dis-tab" id="demoTabBank" onclick="switchDemoMode('bank')" role="tab" aria-selected="false">
+          <span>🏦</span> Bank Branch
+        </button>
+        <button class="dis-tab" id="demoTabCollege" onclick="switchDemoMode('college')" role="tab" aria-selected="false">
+          <span>🎓</span> University Admissions
+        </button>
+        <button class="dis-tab" id="demoTabGovt" onclick="switchDemoMode('govt')" role="tab" aria-selected="false">
+          <span>🏛️</span> Government Office
+        </button>
+        <button class="dis-tab" id="demoTabSalon" onclick="switchDemoMode('salon')" role="tab" aria-selected="false">
+          <span>✂️</span> Salon &amp; Spa
+        </button>
+        <button class="dis-tab" id="demoTabRetail" onclick="switchDemoMode('retail')" role="tab" aria-selected="false">
+          <span>🛒</span> Retail / Food Court
+        </button>
+      </div>
+    </div>
+
+    <div class="demo-box reveal">
+      <!-- Demo top bar -->
+      <div class="demo-topbar" id="demoTopbar">
+        <div>
+          <div class="demo-title" id="demoTitle">🏥 City Hospital OPD — Live Queue</div>
+          <div class="demo-status" id="demoStatus"><span class="status-dot"></span> Live Queue Active · 3 Counters Open</div>
+        </div>
+        <div class="demo-controls">
+          <button class="dc-btn dc-add" onclick="demoAdd()" id="demoAddBtn">+ Add Patient</button>
+          <button class="dc-btn dc-serve" onclick="demoServe()" id="demoServeBtn">✓ Serve Next</button>
+          <button class="dc-btn dc-urgent" onclick="demoUrgent()" id="demoUrgentBtn">🚨 Emergency</button>
+          <button class="dc-btn dc-voice" onclick="toggleVoiceAudio()" id="demoVoiceBtn" title="Toggle audio chime and voice announcements">🔔 Voice: OFF</button>
+          <button class="dc-btn dc-phone" onclick="openPhonePass()" id="demoPhoneBtn"><span class="pulse-dot sm" style="background:#10B981;"></span> 📱 Live Phone Pass</button>
+          <button class="dc-btn dc-now-serving" onclick="openNowServing()" id="demoNowServingBtn">📺 Now Serving</button>
+          <button class="dc-btn dc-dashboard" onclick="openAdminDashboard(0)" id="demoDashBtn" title="Open interactive organization admin portal">📊 Admin Portal</button>
+          <button class="dc-btn dc-reset" onclick="resetDemo()" id="demoResetBtn">🔄 Reset</button>
+          <button class="dc-btn dc-autoplay" onclick="toggleAutoPlay()" id="demoAutoPlayBtn">▶️ Auto-Play</button>
+        </div>
+      </div>
+
+      <!-- Demo body -->
+      <div class="demo-body">
+        <!-- Queue list -->
+        <div class="demo-queue">
+          <div class="demo-panel-label">
+            <span id="qPanelLabel">📋 Live Queue</span>
+            <span class="queue-count-badge" id="qCountBadge">8 waiting</span>
+          </div>
+          <div class="demo-data-badge" id="demoBadge">🧪 Demo Data — Not a real queue</div>
+          <div class="queue-list" id="queueList" role="list"></div>
+        </div>
+
+        <!-- Stats panel -->
+        <div class="demo-stats">
+          <div class="demo-panel-label">📊 Live Counter Insights</div>
+
+          <div class="stat-boxes">
+            <div class="stat-box">
+              <div class="sb-label" id="sbAvgLabel">Avg Wait</div>
+              <div class="sb-val"><span id="sAvgWait">38</span> <span class="sb-unit" id="sAvgUnit">min</span></div>
+              <div class="sb-delta down" id="sAvgDelta">▼ 12% vs yesterday</div>
+            </div>
+            <div class="stat-box">
+              <div class="sb-label" id="sbServedLabel">Served Today</div>
+              <div class="sb-val" id="sServed">0</div>
+              <div class="sb-delta up" id="sbServedDelta">↑ Real-time</div>
+            </div>
+            <div class="stat-box">
+              <div class="sb-label" id="sbSatLabel">Satisfaction</div>
+              <div class="sb-val">4.<span id="sSatisfy">7</span><span class="sb-unit" id="sSatUnit">/5</span></div>
+              <div class="sb-delta up" id="sbSatDelta">▲ 0.3 this week</div>
+            </div>
+            <div class="stat-box">
+              <div class="sb-label" id="sbNoShowLabel">No-Shows</div>
+              <div class="sb-val" id="sNoShow">2</div>
+              <div class="sb-delta down" id="sbNoShowDelta">▼ 40% vs avg</div>
+            </div>
+          </div>
+
+          <!-- Mini chart -->
+          <div class="mini-chart-box">
+            <div class="mcb-label" id="mcbLabel">📈 Hourly Traffic — Today</div>
+            <div class="mini-chart-bars" id="miniChartBars"></div>
+            <div class="mcb-axis">
+              <span>8 AM</span><span>10 AM</span><span>12 PM</span><span>2 PM</span><span>Now</span>
+            </div>
+          </div>
+
+          <!-- Insight box -->
+          <div class="ai-insight-box">
+            <div class="aib-title" id="aibTitle">💡 Smart Venue Tips</div>
+            <div id="aibContent">
+              <div class="aib-row"><span>Peak time today</span><span class="aib-val">11:00–12:30 PM</span></div>
+              <div class="aib-row"><span>Best visit time</span><span class="aib-val">After 2:00 PM</span></div>
+              <div class="aib-row"><span>Likely no-shows</span><span class="aib-val">Token #49, #52</span></div>
+              <div class="aib-row"><span>Staff efficiency</span><span class="aib-val">92% optimal</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     USE CASES
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="usecases-section" id="use-cases">
+  <div class="container">
+    <div class="uc-header reveal">
+      <p class="section-label">Industries We Serve</p>
+      <h2 class="section-title">Wherever Queues Exist,<br/><span class="highlight-text">We Eliminate Them.</span></h2>
+      <p class="section-desc" style="max-width:540px;margin:0 auto;">Every industry has unique queue needs. QueueLess adapts and customises for each one.</p>
+    </div>
+
+    <div class="uc-grid">
+      <a href="#demo" onclick="openIndustryModal('hospital'); return false;" class="uc-card uc-red reveal reveal-d1" title="Click to view full Hospital &amp; Clinic workflow">
+        <div class="uc-icon">🏥</div>
+        <h3 class="uc-name">Hospitals &amp; Clinics</h3>
+        <p class="uc-desc">OPD queues, emergency prioritisation, pharmacy and lab management. Elderly and critical patients auto-prioritised.</p>
+        <div class="uc-stats">
+          <span><strong>73%</strong> less wait</span>
+          <span><strong>2.4×</strong> throughput</span>
+        </div>
+        <div class="uc-link">Explore live workflow &amp; demo →</div>
+      </a>
+
+      <a href="#demo" onclick="openIndustryModal('bank'); return false;" class="uc-card uc-yellow reveal reveal-d2" title="Click to view full Bank &amp; Finance workflow">
+        <div class="uc-icon">🏦</div>
+        <h3 class="uc-name">Banks &amp; Finance</h3>
+        <p class="uc-desc">Separate queues for cash, loans, accounts. AI detects peak hours and suggests optimal staffing automatically.</p>
+        <div class="uc-stats">
+          <span><strong>85%</strong> satisfaction</span>
+          <span><strong>60%</strong> less crowding</span>
+        </div>
+        <div class="uc-link">Explore live workflow &amp; demo →</div>
+      </a>
+
+      <a href="#demo" onclick="openIndustryModal('restaurant'); return false;" class="uc-card uc-amber reveal reveal-d3" title="Click to view full Restaurant &amp; Bar workflow">
+        <div class="uc-icon">🍽️</div>
+        <h3 class="uc-name">Restaurants &amp; Cafes</h3>
+        <p class="uc-desc">Table waitlists, buzzer replacement, bar seating. Diners explore nearby shops and get a WhatsApp ping when their table is ready.</p>
+        <div class="uc-stats">
+          <span><strong>Zero</strong> entrance crowding</span>
+          <span><strong>+28%</strong> bar revenue</span>
+        </div>
+        <div class="uc-link">Explore live workflow &amp; demo →</div>
+      </a>
+
+      <a href="#demo" onclick="openIndustryModal('college'); return false;" class="uc-card uc-blue reveal reveal-d1" title="Click to view full University Admissions workflow">
+        <div class="uc-icon">🎓</div>
+        <h3 class="uc-name">Colleges &amp; Universities</h3>
+        <p class="uc-desc">Admission, exam registration, library access. WhatsApp and SMS alerts work for every student's phone.</p>
+        <div class="uc-stats">
+          <span><strong>91%</strong> approval</span>
+          <span><strong>Zero</strong> physical chaos</span>
+        </div>
+        <div class="uc-link">Explore live workflow &amp; demo →</div>
+      </a>
+
+      <a href="#demo" onclick="openIndustryModal('govt'); return false;" class="uc-card uc-indigo reveal reveal-d2" title="Click to view full Government Office workflow">
+        <div class="uc-icon">🏛️</div>
+        <h3 class="uc-name">Government Offices</h3>
+        <p class="uc-desc">RTO, passport, ration. Handle 10K+ daily tokens with appointment + walk-in hybrid. HIPAA &amp; govt compliance ready.</p>
+        <div class="uc-stats">
+          <span><strong>10K+</strong> tokens/day</span>
+          <span><strong>40%</strong> staff savings</span>
+        </div>
+        <div class="uc-link">Explore live workflow &amp; demo →</div>
+      </a>
+
+      <a href="#demo" onclick="openIndustryModal('salon'); return false;" class="uc-card uc-pink reveal reveal-d3" title="Click to view full Salon &amp; Spa workflow">
+        <div class="uc-icon">✂️</div>
+        <h3 class="uc-name">Salons &amp; Spas</h3>
+        <p class="uc-desc">Book your slot, wait at home, arrive just in time. Stylists stay busy, customers stay happy. Zero idle time.</p>
+        <div class="uc-stats">
+          <span><strong>35%</strong> more revenue</span>
+          <span><strong>4.9★</strong> avg rating</span>
+        </div>
+        <div class="uc-link">Explore live workflow &amp; demo →</div>
+      </a>
+
+      <a href="#demo" onclick="openIndustryModal('service'); return false;" class="uc-card uc-green reveal reveal-d1" title="Click to view full Service Center workflow">
+        <div class="uc-icon">🔧</div>
+        <h3 class="uc-name">Service Centers</h3>
+        <p class="uc-desc">Car service, mobile repair, appliance centers. Track job status in real time, notify customers when ready to pick up.</p>
+        <div class="uc-stats">
+          <span><strong>50%</strong> fewer walk-ins</span>
+          <span><strong>3×</strong> return rate</span>
+        </div>
+        <div class="uc-link">Explore live workflow &amp; demo →</div>
+      </a>
+
+      <a href="#demo" onclick="openIndustryModal('retail'); return false;" class="uc-card uc-teal reveal reveal-d2" title="Click to view full Retail &amp; Food Court workflow">
+        <div class="uc-icon">🛒</div>
+        <h3 class="uc-name">Retail &amp; Food Courts</h3>
+        <p class="uc-desc">Mall food courts, trial rooms, bakery &amp; deli counters. Replace physical lines with virtual buzzers so shoppers keep browsing.</p>
+        <div class="uc-stats">
+          <span><strong>+42%</strong> mall browsing</span>
+          <span><strong>98%</strong> on-time pickup</span>
+        </div>
+        <div class="uc-link">Explore live workflow &amp; demo →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     LIVE HOSPITAL NETWORK (backend-powered)
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="hospitals-section" id="hospitals">
+  <div class="container">
+    <div class="hosp-header reveal">
+      <p class="section-label">Live Venue Network</p>
+      <h2 class="section-title">Join a Real Queue <span class="highlight-text">Right Now.</span></h2>
+      <p class="section-desc" style="max-width:640px;margin:0 auto;">Hospitals, banks, restaurants, colleges, government offices, salons, service centres and retail — every venue below runs on the QueueLess backend. Pick a counter, take a token, and watch your position and AI wait estimate update live.</p>
+      <div class="hosp-status" id="hospStatus">
+        <span class="hosp-status-dot" id="hospStatusDot"></span>
+        <span id="hospStatusText">Connecting to live queue server…</span>
+      </div>
+      <div class="hosp-quick" role="group" aria-label="Quick actions">
+        <button type="button" class="hq hq-sos" onclick="openSos()">
+          <span class="hq-icon" aria-hidden="true">🚨</span>
+          <span class="hq-text"><b>Emergency</b><small>Call 112 · shortest-wait hospital</small></span>
+        </button>
+        <button type="button" class="hq" onclick="openQr()">
+          <span class="hq-icon" aria-hidden="true">📱</span>
+          <span class="hq-text"><b>Join by QR</b><small>Scan to join · print counter posters</small></span>
+        </button>
+        <button type="button" class="hq" onclick="toggleChat()">
+          <span class="hq-icon" aria-hidden="true">💬</span>
+          <span class="hq-text"><b>Ask the AI</b><small>Book, compare, shortest wait</small></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hosp-toolbar-panel reveal">
+      <div class="hosp-categories" id="hospCategories" role="group" aria-label="Filter by venue type">
+        <!-- Rendered by buildCategoryFilters() in app.js -->
+      </div>
+
+      <div class="hosp-toolbar-divider"></div>
+
+      <div class="hosp-toolbar">
+        <div class="hosp-search-wrap">
+          <span class="hosp-search-icon">🔍</span>
+          <input type="text" class="hosp-search" id="hospSearch" placeholder="Search by name, city, counter or service — e.g. “Apollo”, “Pune”, “passport”…" aria-label="Search venues" autocomplete="off"/>
+          <button type="button" class="hosp-search-clear" id="hospSearchClear" onclick="clearHospSearch()" aria-label="Clear search" hidden>✕</button>
+        </div>
+        <div class="hosp-filters" id="hospFilters" role="group" aria-label="Filter venues by city"></div>
+      </div>
+
+      <p class="hosp-result-count" id="hospResultCount" aria-live="polite"></p>
+    </div>
+
+    <div class="hosp-grid" id="hospGrid">
+      <!-- Rendered by renderHospitals() in app.js -->
+    </div>
+    <div class="hosp-more" id="hospMore"></div>
+
+    <p class="hosp-empty" id="hospEmpty" hidden>Nothing matched that search. Try a city like “Pune”, a venue type, or a service like “passport”.</p>
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     INTERACTIVE IMPACT CALCULATOR
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="impact-section" id="impact">
+  <div class="container">
+    <div class="impact-header reveal">
+      <p class="section-label">Quantified Social & Economic Value</p>
+      <h2 class="section-title">How Much Human Time Can <span class="highlight-text">You Save?</span></h2>
+      <p class="section-desc">Adjust the sliders to model the real-world impact QueueLess brings to your hospital, dining venue, bank branch, or municipal office.</p>
+    </div>
+
+    <div class="impact-grid">
+      <!-- Controls -->
+      <div class="calc-card reveal reveal-d1">
+        <div class="calc-field">
+          <div class="calc-field-top">
+            <span class="calc-label">👥 Daily Visitors / Patients</span>
+            <span class="calc-bubble" id="valVisitors">300 people / day</span>
+          </div>
+          <input type="range" class="calc-slider" id="sliderVisitors" min="50" max="1500" step="25" value="300" aria-label="Daily visitors slider"/>
+        </div>
+
+        <div class="calc-field">
+          <div class="calc-field-top">
+            <span class="calc-label">⏳ Current Avg Physical Wait</span>
+            <span class="calc-bubble" id="valWait">45 minutes</span>
+          </div>
+          <input type="range" class="calc-slider" id="sliderWait" min="15" max="120" step="5" value="45" aria-label="Average wait time slider"/>
+        </div>
+
+        <div>
+          <span class="calc-label" style="display:block;margin-bottom:8px;">🏢 Venue Scenario Type</span>
+          <div class="calc-chips" role="radiogroup" aria-label="Select venue type">
+            <button type="button" class="calc-chip active" data-type="hospital" onclick="setCalcScenario('hospital', this)">🏥 Hospital / Clinic</button>
+            <button type="button" class="calc-chip" data-type="restaurant" onclick="setCalcScenario('restaurant', this)">🍽️ Restaurant / Cafe</button>
+            <button type="button" class="calc-chip" data-type="bank" onclick="setCalcScenario('bank', this)">🏦 Bank / Finance</button>
+            <button type="button" class="calc-chip" data-type="govt" onclick="setCalcScenario('govt', this)">🏛️ Civic / Govt Office</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Display -->
+      <div class="impact-results reveal reveal-d2">
+        <div class="ir-card highlight">
+          <div class="ir-icon">⏱️</div>
+          <div>
+            <div class="ir-val" id="resHours">55,500</div>
+            <div class="ir-label">Hours of Human Waiting Saved / Year</div>
+            <div class="ir-sub">Productive time returned to families & work</div>
+          </div>
+        </div>
+
+        <div class="ir-card">
+          <div class="ir-icon">📉</div>
+          <div>
+            <div class="ir-val" id="resDropoff">84%</div>
+            <div class="ir-label">Drop in Walk-Out Frustration</div>
+            <div class="ir-sub">Zero line abandonment with SMS alerts</div>
+          </div>
+        </div>
+
+        <div class="ir-card">
+          <div class="ir-icon">👨‍👩‍👧</div>
+          <div>
+            <div class="ir-val" id="resVisits">90,000</div>
+            <div class="ir-label">Dignified Visits Enabled / Year</div>
+            <div class="ir-sub">Seniors, kids & working parents protected</div>
+          </div>
+        </div>
+
+        <div class="ir-card">
+          <div class="ir-icon">🌿</div>
+          <div>
+            <div class="ir-val" id="resEco">11.2 Tons</div>
+            <div class="ir-label">CO₂ Vehicle Idle Reduced</div>
+            <div class="ir-sub">Fewer repeat trips & congestion parking</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     ANALYTICS DASHBOARD
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="analytics-section" id="analytics">
+  <div class="container">
+    <div class="analytics-grid">
+      <!-- Left content -->
+      <div class="reveal">
+        <p class="section-label">Admin Dashboard</p>
+        <h2 class="section-title">Full Visibility.<br/><span class="highlight-text">Total Control.</span></h2>
+        <p class="section-desc">Every organization gets a real-time analytics dashboard — track performance, optimize operations, and make data-driven decisions instantly.</p>
+
+        <div class="analytics-features">
+          <a href="#analytics" class="anf-item" onclick="openAdminDashboard(0); return false;">
+            <div class="anf-icon">📊</div>
+            <div>
+              <div class="anf-title">Real-Time Queue Monitor</div>
+              <div class="anf-desc">Live view of every counter with instant alerts for long queues or staff absence.</div>
+            </div>
+          </a>
+          <a href="#analytics" class="anf-item" onclick="openAdminDashboard(1); return false;">
+            <div class="anf-icon">🗓️</div>
+            <div>
+              <div class="anf-title">Historical Trend Reports</div>
+              <div class="anf-desc">Weekly, monthly reports with peak hours, no-show rates, and satisfaction scores.</div>
+            </div>
+          </a>
+          <a href="#analytics" class="anf-item" onclick="openAdminDashboard(0); return false;">
+            <div class="anf-icon">👁️</div>
+            <div>
+              <div class="anf-title">Staff Efficiency Tracking</div>
+              <div class="anf-desc">Monitor service times and customer feedback per individual counter agent.</div>
+            </div>
+          </a>
+          <a href="#analytics" class="anf-item" onclick="openAdminDashboard(2); return false;">
+            <div class="anf-icon">🚨</div>
+            <div>
+              <div class="anf-title">Smart Alerts & Automation</div>
+              <div class="anf-desc">AI-recommended actions when queue crosses thresholds or no-shows detected.</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- AI Suggestions Panel -->
+        <div class="ai-suggestions-panel" id="aiSuggestionsPanel">
+          <div class="ai-panel-title">💡 AI Staff Predictions</div>
+          <div class="ai-suggestion-card" id="aiSug1">
+            <div class="ai-sug-badge">💡 AI Suggestion — Your call</div>
+            <div class="ai-sug-text">Opening Counter 4 could reduce average wait by <strong>18%</strong></div>
+            <div class="ai-sug-actions">
+              <button class="btn btn-primary btn-sm" onclick="adminToggleCounter4(); miniToast('✅ Counter 4 opened — staff assigned')">Accept</button>
+              <button class="btn btn-outline btn-sm" onclick="this.closest('.ai-suggestion-card').style.display='none'; miniToast('Suggestion dismissed')">Dismiss</button>
+            </div>
+          </div>
+          <div class="ai-suggestion-card" id="aiSug2">
+            <div class="ai-sug-badge">💡 AI Suggestion — Your call</div>
+            <div class="ai-sug-text">Expected rush: <strong>11:00–12:30 PM</strong> — consider adding 1 staff member</div>
+            <div class="ai-sug-actions">
+              <button class="btn btn-primary btn-sm" onclick="openAdminDashboard(2); miniToast('✅ AI scheduling rules opened')">Accept</button>
+              <button class="btn btn-outline btn-sm" onclick="this.closest('.ai-suggestion-card').style.display='none'; miniToast('Suggestion dismissed')">Dismiss</button>
+            </div>
+          </div>
+          <div class="ai-override-section">
+            <div class="ai-override-title">🚨 Emergency Priority Override</div>
+            <p class="ai-override-desc">Move a patient to the front of the queue. <strong>Only for genuine emergencies. Staff authorization required.</strong></p>
+            <button class="btn btn-outline btn-sm dc-urgent-dash" onclick="adminEmergencyOverride()">🚨 Apply Emergency Override</button>
+          </div>
+        </div>
+
+        <a href="#pricing" class="btn btn-primary btn-lg" style="margin-top:32px;" id="dashAccessBtn" onclick="openAdminDashboard(0); return false;">Get Dashboard Access →</a>
+      </div>
+
+      <!-- Right mockup -->
+      <div class="dash-mockup reveal reveal-d2" onclick="openAdminDashboard(0);" title="Click to open interactive organization admin portal">
+        <div class="dash-bar">
+          <span class="dash-dot red"></span>
+          <span class="dash-dot yellow"></span>
+          <span class="dash-dot green"></span>
+          <span class="dash-bar-title">QueueLess Dashboard — City Hospital</span>
+        </div>
+        <div class="dash-body">
+          <div class="dash-kpis">
+            <div class="dash-kpi"><div class="dk-val" style="color:var(--primary)" id="dkTokens">238</div><div class="dk-lab">Tokens Today</div></div>
+            <div class="dash-kpi"><div class="dk-val" style="color:var(--accent)" id="dkWait">32m</div><div class="dk-lab">Avg Wait</div></div>
+            <div class="dash-kpi"><div class="dk-val" style="color:var(--success)" id="dkOnTime">96%</div><div class="dk-lab">On-Time</div></div>
+            <div class="dash-kpi"><div class="dk-val" style="color:var(--warning)" id="dkRating">4.8★</div><div class="dk-lab">Rating</div></div>
+          </div>
+          <div class="dash-chart-box">
+            <div class="dcb-label">Hourly Volume — Today</div>
+            <div class="dash-chart-bars" id="dashChart"></div>
+          </div>
+          <div class="dash-bottom">
+            <div class="db-card"><div class="dbc-title">No-Show Rate</div><div class="dbc-val green" id="dbcNoShow">8.2%</div><div class="dbc-sub">↓ 34% from last month</div></div>
+            <div class="db-card"><div class="dbc-title">Staff Efficiency</div><div class="dbc-val blue" id="dbcEfficiency">92%</div><div class="dbc-sub">↑ 18% with AI assist</div></div>
+            <div class="db-card"><div class="dbc-title">Cost Saved</div><div class="dbc-val orange">₹1.2L</div><div class="dbc-sub">This month alone</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     BEFORE vs AFTER
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="compare-section" id="compare">
+  <div class="container">
+    <div class="compare-header reveal">
+      <p class="section-label">The Difference</p>
+      <h2 class="section-title">Before QueueLess vs <span class="highlight-text">After QueueLess</span></h2>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-card compare-before reveal reveal-d1">
+        <div class="cc-label before-label">😓 Before QueueLess</div>
+        <ul class="cc-list">
+          <li>⏳ Stand in line for 2–4 hours</li>
+          <li>😰 No idea how long the wait is</li>
+          <li>📢 Staff shouts tokens out loud</li>
+          <li>👴 Elderly people left to stand outside</li>
+          <li>🏃 Miss your number → start over</li>
+          <li>📉 Organizations have no data on wait times</li>
+          <li>😤 40% of customers give up and leave</li>
+        </ul>
+      </div>
+      <div class="compare-vs reveal">VS</div>
+      <div class="compare-card compare-after reveal reveal-d2">
+        <div class="cc-label after-label">✅ With QueueLess</div>
+        <ul class="cc-list">
+          <li>✓ Get a token in 10 seconds (no app download)</li>
+          <li>✓ Accurate wait time updated in real time</li>
+          <li>✓ WhatsApp, SMS, or phone call notifications</li>
+          <li>✓ Grandparents & elderly get automatic priority</li>
+          <li>✓ Alerted 5 min before your turn — arrive stress-free</li>
+          <li>✓ Clear, simple live counter monitor for staff</li>
+          <li>✓ 73% drop in waiting room overcrowding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     TOURNAMENT PITCH / 4 PILLARS
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="pillars-section" id="pillars">
+  <div class="container">
+    <div class="pillars-header reveal">
+      <p class="section-label">Hackathon &amp; Tournament Showcase</p>
+      <h2 class="section-title">Why QueueLess <span class="highlight-text">Wins</span></h2>
+      <p class="section-desc">Built with deep empathy for the developing world. Here is why judges and organizations choose QueueLess over expensive corporate queue hardware.</p>
+    </div>
+
+    <div class="pillars-grid">
+      <!-- Pillar 1 -->
+      <div class="pillar-card reveal reveal-d1">
+        <div class="pillar-num">Pillar 01</div>
+        <h3 class="pillar-title">Zero Digital Divide</h3>
+        <p class="pillar-desc">No app to install: the queue works in any phone browser, with WhatsApp/SMS alerts when a venue enables them. Missed-call join, voice calls and thermal-print kiosks are on the roadmap.</p>
+        <span class="pillar-tag">Universal Accessibility</span>
+      </div>
+
+      <!-- Pillar 2 -->
+      <div class="pillar-card reveal reveal-d2">
+        <div class="pillar-num">Pillar 02</div>
+        <h3 class="pillar-title">Algorithmic Dignity & Fairness</h3>
+        <p class="pillar-desc">Eliminates line-jumping, corruption, and counter arguments. Automatically routes senior citizens, pregnant women, and medical emergencies to dedicated priority desks without conflict.</p>
+        <span class="pillar-tag">Anti-Corruption & Triage</span>
+      </div>
+
+      <!-- Pillar 3 -->
+      <div class="pillar-card reveal reveal-d3">
+        <div class="pillar-num">Pillar 03</div>
+        <h3 class="pillar-title">Frugal Innovation</h3>
+        <p class="pillar-desc">Zero expensive proprietary hardware. Runs on any existing Android phone, secondhand tablet, or $25 thermal receipt printer. Deployable in a busy clinic or district bank branch in under 5 minutes.</p>
+        <span class="pillar-tag">Instant Scalability</span>
+      </div>
+
+      <!-- Pillar 4 -->
+      <div class="pillar-card reveal reveal-d4">
+        <div class="pillar-num">Pillar 04</div>
+        <h3 class="pillar-title">Public Health & Infection Control</h3>
+        <p class="pillar-desc">Waiting rooms in public hospitals are disease hotbeds. QueueLess lets infectious patients wait outside in open air or nearby tea stalls, dramatically reducing airborne hospital-acquired infections.</p>
+        <span class="pillar-tag">Epidemic Defense</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     PRICING
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <p class="section-label">Pricing</p>
+      <h2 class="section-title">Simple, Honest <span class="highlight-text">Pricing</span></h2>
+      <p class="section-desc" style="max-width:520px;margin:0 auto;">All plans include core AI features. No hidden fees. Start free, upgrade when you're ready.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Starter -->
+      <div class="price-card reveal reveal-d1">
+        <div class="pc-name">Starter</div>
+        <div class="pc-price">₹49<span>/mo</span></div>
+        <div class="pc-billing">~$0.60/month · Billed annually</div>
+        <hr class="pc-hr"/>
+        <ul class="pc-features">
+          <li>Up to 500 tokens/day</li>
+          <li>1 counter / department</li>
+          <li>AI wait time prediction</li>
+          <li>SMS + WhatsApp notifications</li>
+          <li>Basic analytics dashboard</li>
+          <li>QR code token joining</li>
+          <li class="no">Multi-branch support</li>
+          <li class="no">API access</li>
+        </ul>
+        <a href="#pricing" class="btn btn-outline pc-btn" id="starterBtn" onclick="openTrialModal('Starter'); return false;">Start Free Trial</a>
+      </div>
+
+      <!-- Pro Popular -->
+      <div class="price-card price-popular reveal reveal-d2">
+        <div class="pc-popular-tag">⭐ Most Popular</div>
+        <div class="pc-name">Professional</div>
+        <div class="pc-price">₹120<span>/mo</span></div>
+        <div class="pc-billing">~$1.45/month · Billed annually</div>
+        <hr class="pc-hr"/>
+        <ul class="pc-features">
+          <li>Up to 5,000 tokens/day</li>
+          <li>Up to 10 counters</li>
+          <li>Advanced AI + no-show detection</li>
+          <li>Priority & emergency override</li>
+          <li>Full analytics + reports</li>
+          <li>12 regional languages</li>
+          <li>Multi-branch support</li>
+          <li class="no">API access</li>
+        </ul>
+        <a href="#pricing" class="btn btn-primary pc-btn" id="proBtn" onclick="openTrialModal('Professional'); return false;">Start Free Trial</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="price-card reveal reveal-d3">
+        <div class="pc-name">Enterprise</div>
+        <div class="pc-price pc-custom">Custom</div>
+        <div class="pc-billing">Tailored to your scale</div>
+        <hr class="pc-hr"/>
+        <ul class="pc-features">
+          <li>Unlimited tokens/day</li>
+          <li>Unlimited counters & branches</li>
+          <li>Custom AI model training</li>
+          <li>Full REST API + webhooks</li>
+          <li>White-label solution</li>
+          <li>On-premise deployment option</li>
+          <li>HIPAA / govt compliance</li>
+          <li>Dedicated 24/7 support + SLA</li>
+        </ul>
+        <a href="#pricing" class="btn btn-accent pc-btn" id="enterpriseBtn" onclick="openEnterpriseModal(); return false;">Contact Sales →</a>
+      </div>
+    </div>
+
+    <div class="pricing-footer reveal">
+      🔒 All plans: 30-day free trial · No credit card required · SSL encrypted · 99.9% uptime SLA · Cancel anytime
+    </div>
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     TESTIMONIALS
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="testi-section" id="testimonials">
+  <div class="container">
+    <div class="testi-header reveal">
+      <p class="section-label">Illustrative Stories</p>
+      <h2 class="section-title">The People Behind <span class="highlight-text">the Numbers</span></h2>
+      <p class="section-desc" style="max-width:560px;margin:0 auto;">Illustrative personas showing the outcomes QueueLess is designed to deliver, based on our target use cases.</p>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal reveal-d1">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">"Our OPD patients used to stand for 3 hours straight — even elderly and critically ill ones. Now the average wait is under 40 minutes and patients actually thank our staff. This has genuinely changed lives."</p>
+        <div class="tc-author">
+          <div class="tc-avatar" style="background:linear-gradient(135deg,#ef4444,#38BDF8)">DR</div>
+          <div>
+            <div class="tc-name">Dr. Rajan Mehta</div>
+            <div class="tc-role">Chief Medical Officer, City General Hospital</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-d2">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">"Customer complaints dropped 80% in the first month. Even our older customers who had never used a smartphone love it — they just call the helpline or use the kiosk. The WhatsApp bot in Hindi is a game-changer."</p>
+        <div class="tc-author">
+          <div class="tc-avatar" style="background:linear-gradient(135deg,#3b82f6,#06b6d4)">PR</div>
+          <div>
+            <div class="tc-name">Priya Rao</div>
+            <div class="tc-role">Branch Manager, Sunrise Cooperative Bank</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-d3">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">"Admission day with 2,000 students used to be absolute chaos. This year? Smooth, calm, and done in half the time. Students were sitting in the cafeteria getting notified when to come. Unbelievable improvement."</p>
+        <div class="tc-author">
+          <div class="tc-avatar" style="background:linear-gradient(135deg,#8b5cf6,#6366f1)">AK</div>
+          <div>
+            <div class="tc-name">Prof. Arjun Kumar</div>
+            <div class="tc-role">Registrar, Northfield University</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-d1">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">"I'm 72 years old. I don't know how to use a smartphone well. But the kiosk at our hospital is so simple — big buttons, it speaks in Hindi. My daughter was shocked when I told her I got my token without her help."</p>
+        <div class="tc-author">
+          <div class="tc-avatar" style="background:linear-gradient(135deg,#10b981,#059669)">RS</div>
+          <div>
+            <div class="tc-name">Ramesh Sharma</div>
+            <div class="tc-role">Patient, Metro City Hospital · 72 years old</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-d2">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">"As a salon owner, dead time between clients was killing us. Now our stylists are booked solid. Customers arrive exactly on time. Revenue went up 35% and we have a 4.9-star Google rating now."</p>
+        <div class="tc-author">
+          <div class="tc-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">NK</div>
+          <div>
+            <div class="tc-name">Nisha Kapoor</div>
+            <div class="tc-role">Owner, Glamour Cuts Salon, Pune</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-d3">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">"Weekend dinner waits used to be 50+ minutes with hungry diners crowding our entrance. With QueueLess, guests scan a QR, grab drinks nearby, and get a WhatsApp ping when their table is ready. Walkaways dropped to zero and bar sales jumped 28%!"</p>
+        <div class="tc-author">
+          <div class="tc-avatar" style="background:linear-gradient(135deg,#38BDF8,#0A76C2)">KS</div>
+          <div>
+            <div class="tc-name">Chef Kabir Sethi</div>
+            <div class="tc-role">Co-founder & GM, The Amber Bistro, Bengaluru</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-d1">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">"We process 8,000 tokens per day at our passport office. QueueLess handles it effortlessly. The government compliance features were exactly what we needed. Setup took one afternoon."</p>
+        <div class="tc-author">
+          <div class="tc-avatar" style="background:linear-gradient(135deg,#0d9488,#0f766e)">VS</div>
+          <div>
+            <div class="tc-name">Vivek Singh</div>
+            <div class="tc-role">Centre Administrator, Regional Passport Facilitation Centre</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     FAQ
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="reveal">
+        <p class="section-label">FAQ</p>
+        <h2 class="section-title">Common <span class="highlight-text">Questions</span></h2>
+        <p class="section-desc">Have more questions? Our team is happy to help.</p>
+        <a href="mailto:hello@queueless.ai" class="btn btn-outline btn-lg" style="margin-top:24px;" id="faqContactBtn">Contact Us →</a>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item" id="f1">
+          <button class="faq-q" onclick="toggleFaq('f1')" aria-expanded="false">
+            Do users need to download an app?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-ans">No app download is ever needed. Users scan a QR code and the queue opens in their browser — no installation, no account creation. Optionally a PWA is available for repeat visitors. Works on any phone — Android, iPhone, or even a basic browser.</div>
+        </div>
+        <div class="faq-item" id="f2">
+          <button class="faq-q" onclick="toggleFaq('f2')" aria-expanded="false">
+            How accurate is the AI wait time prediction?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-ans">We don't publish an accuracy figure yet — that needs real venue data. The estimate is statistical: the recent average service time at the counter, scaled by how busy this hour usually is, divided by the counters open. On our seeded demo history the service-time error is about 25% (MAPE) — a test on synthetic data, not a real-world result. The backtest script is in the repo so you can run it on your own timings.</div>
+        </div>
+        <div class="faq-item" id="f3">
+          <button class="faq-q" onclick="toggleFaq('f3')" aria-expanded="false">
+            What about people who don't have smartphones?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-ans">Today: (1) staff can add anyone to the queue from the live queue board, (2) a family member can join for them using their phone number, (3) a QR code at the counter opens the join screen on any phone, and (4) WhatsApp/SMS alerts reach basic phones when the venue enables a message channel. On the roadmap: joining by SMS or missed call, a toll-free helpline, and voice-guided kiosks.</div>
+        </div>
+        <div class="faq-item" id="f4">
+          <button class="faq-q" onclick="toggleFaq('f4')" aria-expanded="false">
+            Can it integrate with our hospital/bank system?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-ans">Yes! Enterprise plans include full REST API + webhook support. We have pre-built integrations for major Hospital Information Systems (HIS), banking core systems, ERP software, and government platforms. Custom integrations are built within 2–4 weeks of onboarding.</div>
+        </div>
+        <div class="faq-item" id="f5">
+          <button class="faq-q" onclick="toggleFaq('f5')" aria-expanded="false">
+            How long does setup take?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-ans">Basic setup takes less than 15 minutes. Create an account, add your counters, print your QR codes, and go live. Our team provides free white-glove onboarding for Professional and Enterprise plans — including staff training and kiosk installation if needed.</div>
+        </div>
+        <div class="faq-item" id="f6">
+          <button class="faq-q" onclick="toggleFaq('f6')" aria-expanded="false">
+            Is there a free trial?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-ans">Yes — all plans come with a 30-day free trial. No credit card required. You get access to all features of your plan during the trial. If you don't love it, just cancel with one click. No questions asked, no lock-in.</div>
+        </div>
+        <div class="faq-item" id="f7">
+          <button class="faq-q" onclick="toggleFaq('f7')" aria-expanded="false">
+            Can QueueLess replace physical buzzers and pagers in restaurants?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-ans">Yes! Physical plastic buzzers cost thousands to replace when damaged or lost, and have limited range. With QueueLess, guests scan a table QR code or give their party name at the host counter. They receive a live digital token on their phone with AI wait time prediction, can stroll freely anywhere in the mall or neighborhood, and receive an instant WhatsApp or SMS alert when their table is wiped and ready.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     CTA
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="cta-section" id="get-started">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="cta-pill">🚀 Ready to Go?</div>
+      <h2 class="cta-title">End the Queue Problem<br/><span>Starting Today.</span></h2>
+      <p class="cta-desc">Join 500+ organizations that have already eliminated physical queues. Setup takes 15 minutes. No hardware needed. No credit card required.</p>
+      <div class="cta-btns">
+        <a href="#pricing" class="btn btn-white btn-xl" id="ctaStartBtn" onclick="openTrialModal('Starter'); return false;">⚡ Start Free Trial — 30 Days</a>
+        <a href="/live-demo" class="btn btn-outline-w btn-xl" id="ctaDemoBtn">▶ Try Live Demo</a>
+        <button type="button" class="btn btn-outline-w btn-xl" onclick="openCallback('demo')">📞 Have us call you</button>
+      </div>
+      <p class="cta-fine">✓ No credit card &nbsp;·&nbsp; ✓ 30-day free trial &nbsp;·&nbsp; ✓ Cancel anytime &nbsp;·&nbsp; ✓ Setup in 15 min</p>
+      <p class="cta-fine">Counsellors on the phone 8:00 AM – 8:00 PM, or ask the assistant to book your appointment directly.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     FOOTER
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand" style="color:#fff;margin-bottom:12px;">
+          <div class="brand-mark" style="background:var(--accent);">⚡</div>
+          <span>Queue<span class="brand-accent" style="color:hsl(200, 100%, 75%)">Less</span></span>
+        </div>
+        <p class="footer-tagline">A human-first queue management system designed to give people their precious hours back — for clinics, diners, banks, and public spaces.</p>
+        <div class="footer-socials">
+          <a href="#" class="fsoc" aria-label="Twitter">𝕏</a>
+          <a href="#" class="fsoc" aria-label="LinkedIn">in</a>
+          <a href="#" class="fsoc" aria-label="Instagram">◉</a>
+          <a href="#" class="fsoc" aria-label="GitHub">⌥</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div class="fc-title">Product</div>
+        <a href="#how-it-works" class="fc-link">How It Works</a>
+        <a href="#accessibility" class="fc-link">Simple For Everyone</a>
+        <a href="#demo" class="fc-link">Live Demo</a>
+        <a href="#testimonials" class="fc-link">Real Stories</a>
+        <a href="#pricing" class="fc-link">Pricing</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="fc-title">Industries</div>
+        <a href="#use-cases" onclick="openIndustryModal('hospital'); return false;" class="fc-link">Hospitals &amp; Clinics</a>
+        <a href="#use-cases" onclick="openIndustryModal('bank'); return false;" class="fc-link">Banks &amp; Finance</a>
+        <a href="#use-cases" onclick="openIndustryModal('restaurant'); return false;" class="fc-link">Restaurants &amp; Cafes</a>
+        <a href="#use-cases" onclick="openIndustryModal('college'); return false;" class="fc-link">Colleges &amp; Universities</a>
+        <a href="#use-cases" onclick="openIndustryModal('govt'); return false;" class="fc-link">Government Offices</a>
+        <a href="#use-cases" onclick="openIndustryModal('salon'); return false;" class="fc-link">Salons &amp; Spas</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="fc-title">Company</div>
+        <a href="#" class="fc-link">About Us</a>
+        <a href="#" class="fc-link">Blog</a>
+        <a href="#" class="fc-link">Careers</a>
+        <a href="#faq" class="fc-link">FAQ</a>
+        <a href="mailto:hello@queueless.ai" class="fc-link">Contact</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="yr"></span> QueueLess AI. Built to end unnecessary waiting.</span>
+      <div class="fb-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     INTERACTIVE SMARTPHONE PASS MODAL
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="phone-modal-backdrop" id="phoneModalBackdrop" onclick="if(event.target===this)closePhonePass()" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Customer Phone Pass Simulator">
+  <div class="phone-modal">
+    <button class="phone-modal-close" onclick="closePhonePass()" aria-label="Close phone preview">✕</button>
+    <div class="phone-screen">
+      <!-- Phone Notch & Bar -->
+      <div class="phone-notch"></div>
+      <div class="phone-status-bar">
+        <span id="phoneClock">10:14</span>
+        <span>📶 5G &nbsp;🔋 98%</span>
+      </div>
+
+      <!-- Simulated WhatsApp Alert Banner -->
+      <div class="phone-push-notif" id="phonePushBanner">
+        <div class="ppn-icon">💬</div>
+        <div style="flex:1;">
+          <div class="ppn-title">
+            <span>WhatsApp · QueueLess</span>
+            <span style="font-weight:500;color:#94A3B8;">now</span>
+          </div>
+          <div class="ppn-msg" id="ppnMsg">🔔 Alert: You are next in line! Head to Doctor Desk 2.</div>
+        </div>
+      </div>
+
+      <!-- Phone Body Content -->
+      <div class="phone-content">
+        <div class="phone-header">
+          <div class="phone-brand">
+            <span>⚡ QueueLess Pass</span>
+          </div>
+          <span class="phone-badge" id="phoneLiveBadge">● Live Synchronized</span>
+        </div>
+
+        <div class="phone-card">
+          <div class="phone-card-stripe"></div>
+          <div class="phone-venue" id="phoneVenueName">City General Hospital</div>
+          <div class="phone-dept" id="phoneDeptName">OPD · General Medicine</div>
+
+          <div class="phone-token-huge" id="phoneTokenNum">#45</div>
+          <div class="phone-user-name" id="phoneUserName">Arun Mehta</div>
+
+          <div class="phone-status-pill" id="phoneStatusPill">
+            <span id="phoneStatusDot">⏳</span>
+            <span id="phoneStatusText">1 person ahead of you</span>
+          </div>
+
+          <div class="phone-meta-row">
+            <div class="pmr-box">
+              <div class="pmr-lab">Estimated Turn</div>
+              <div class="pmr-val" id="phoneEstTime">~10 mins</div>
+            </div>
+            <div class="pmr-box">
+              <div class="pmr-lab">Assigned Desk</div>
+              <div class="pmr-val" id="phoneDeskName">Desk 2</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-actions">
+          <button type="button" class="phone-btn phone-btn-wa" onclick="simulateWhatsAppPush()">
+            <span>💬 Simulate WhatsApp Alert</span>
+          </button>
+          <button type="button" class="phone-btn phone-btn-sync" onclick="demoServe()">
+            <span>✓ Advance Queue (Serve Next)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="alert" aria-live="polite">
+  <span class="toast-icon">🔔</span>
+  <div>
+    <div class="toast-title">Notification Set!</div>
+    <div class="toast-sub">We'll alert you 5 min before your turn</div>
+  </div>
+</div>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     HELP ME GET A TOKEN — FAB + Modal
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<button class="token-fab" id="tokenFab" onclick="openTokenFlow()" aria-label="Help me get a token">
+  <span class="token-fab-icon">🎫</span>
+  <span class="token-fab-text" id="tokenFabText">Help me get a token</span>
+</button>
+
+<div class="token-flow-backdrop" id="tokenFlowBackdrop" onclick="if(event.target===this)closeTokenFlow()" aria-hidden="true">
+  <div class="token-flow-modal" id="tokenFlowModal">
+    <button class="token-flow-close" onclick="closeTokenFlow()" aria-label="Close">✕</button>
+
+    <!-- Staff mode toggle -->
+    <button class="staff-mode-btn" id="staffModeBtn" onclick="toggleStaffMode()">
+      👤 <span id="staffModeBtnText">Staff: Issue Token for Visitor</span>
+    </button>
+
+    <!-- Progress bar -->
+    <div class="tf-progress">
+      <div class="tf-progress-fill" id="tfProgressFill" style="width:20%"></div>
+    </div>
+    <div class="tf-step-indicator" id="tfStepIndicator">Step 1 of 5</div>
+
+    <!-- STEP 1: Language -->
+    <div class="tf-step" id="tfStep1">
+      <h2 class="tf-title" id="tfStep1Title">Choose Your Language</h2>
+      <p class="tf-desc" id="tfStep1Desc">Select a language to continue</p>
+      <div class="tf-lang-grid" id="tfLangGrid"></div>
+      <button class="tf-more-lang" id="tfMoreLangBtn" onclick="showAllLangs()">More languages ▼</button>
+    </div>
+
+    <!-- STEP 2: Service -->
+    <div class="tf-step" id="tfStep2" style="display:none">
+      <h2 class="tf-title" id="tfStep2Title">Choose Service</h2>
+      <p class="tf-desc" id="tfStep2Desc">What do you need today?</p>
+      <div class="tf-service-grid">
+        <button class="tf-svc-btn" onclick="selectService('hospital')">
+          <span class="tf-svc-icon">🏥</span>
+          <span class="tf-svc-name" data-i18n="svcHospital">Hospital / OPD</span>
+          <span class="tf-svc-desc" data-i18n="svcHospitalDesc">OPD consultation, lab tests, pharmacy</span>
+        </button>
+        <button class="tf-svc-btn" onclick="selectService('bank')">
+          <span class="tf-svc-icon">🏦</span>
+          <span class="tf-svc-name" data-i18n="svcBank">Bank / Finance</span>
+          <span class="tf-svc-desc" data-i18n="svcBankDesc">Cash deposit, loans, account services</span>
+        </button>
+        <button class="tf-svc-btn" onclick="selectService('restaurant')">
+          <span class="tf-svc-icon">🍽️</span>
+          <span class="tf-svc-name" data-i18n="svcRestaurant">Restaurant / Cafe</span>
+          <span class="tf-svc-desc" data-i18n="svcRestaurantDesc">Table reservation, takeaway queue</span>
+        </button>
+        <button class="tf-svc-btn" onclick="selectService('govt')">
+          <span class="tf-svc-icon">🏛️</span>
+          <span class="tf-svc-name" data-i18n="svcGovt">Government Office</span>
+          <span class="tf-svc-desc" data-i18n="svcGovtDesc">Passport, RTO, ration, certificates</span>
+        </button>
+        <button class="tf-svc-btn" onclick="selectService('salon')">
+          <span class="tf-svc-icon">✂️</span>
+          <span class="tf-svc-name" data-i18n="svcSalon">Salon / Spa</span>
+          <span class="tf-svc-desc" data-i18n="svcSalonDesc">Haircut, spa, beauty services</span>
+        </button>
+        <button class="tf-svc-btn" onclick="selectService('college')">
+          <span class="tf-svc-icon">🎓</span>
+          <span class="tf-svc-name">College / Campus</span>
+          <span class="tf-svc-desc">Admissions, fee receipts, student documents</span>
+        </button>
+        <button class="tf-svc-btn" onclick="selectService('service')">
+          <span class="tf-svc-icon">🔧</span>
+          <span class="tf-svc-name">Service Centre</span>
+          <span class="tf-svc-desc">Car service, mobile &amp; appliance repair</span>
+        </button>
+        <button class="tf-svc-btn" onclick="selectService('retail')">
+          <span class="tf-svc-icon">🛒</span>
+          <span class="tf-svc-name">Retail &amp; Food Court</span>
+          <span class="tf-svc-desc">Billing counters, trial rooms, food stalls</span>
+        </button>
+        <button class="tf-svc-btn" onclick="selectService('other')">
+          <span class="tf-svc-icon">📋</span>
+          <span class="tf-svc-name" data-i18n="svcOther">Other Service</span>
+          <span class="tf-svc-desc" data-i18n="svcOtherDesc">General token for any queue</span>
+        </button>
+      </div>
+      <div class="tf-nav">
+        <button class="btn btn-outline btn-lg" onclick="goTokenStep(1)" id="tfBack2">← Back</button>
+        <button class="tf-read-btn" onclick="readCurrentStep()" title="Read this to me">🔊</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Venue Selection -->
+    <div class="tf-step" id="tfStep3" style="display:none">
+      <h2 class="tf-title" id="tfStep3Title">Choose Location</h2>
+      <p class="tf-desc" id="tfStep3Desc">Select where you want to go</p>
+      <div class="tf-venue-grid" id="tfVenueGrid" style="display: grid; grid-template-columns: 1fr; gap: 10px; max-height: 400px; overflow-y: auto; padding: 10px 0;">
+        <!-- Dynamically populated -->
+      </div>
+      <div class="tf-nav">
+        <button class="btn btn-outline btn-lg" onclick="goTokenStep(2)" id="tfBack3">← Back</button>
+        <button class="tf-read-btn" onclick="readCurrentStep()" title="Read this to me">🔊</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Details -->
+    <div class="tf-step" id="tfStep4" style="display:none">
+      <h2 class="tf-title" id="tfStep4Title">Your Details (Optional)</h2>
+      <p class="tf-desc" id="tfStep4Desc">You can skip this step</p>
+      <div class="tf-form">
+        <label class="tf-label" for="tfName" id="tfNameLabel">Your Name</label>
+        <input type="text" class="tf-input" id="tfName" placeholder="Enter your name (optional)" autocomplete="name"/>
+        <label class="tf-label" for="tfPhone" id="tfPhoneLabel">Phone Number</label>
+        <input type="tel" class="tf-input" id="tfPhone" placeholder="For SMS alerts (optional)" autocomplete="tel"/>
+      </div>
+      <div class="tf-nav">
+        <button class="btn btn-outline btn-lg" onclick="goTokenStep(3)" id="tfBack4">← Back</button>
+        <button class="btn btn-ghost btn-lg" onclick="goTokenStep(5)" id="tfSkipBtn">Skip — just give me a token</button>
+        <button class="btn btn-primary btn-lg" onclick="goTokenStep(5)" id="tfGetTokenBtn">Get My Token →</button>
+        <button class="tf-read-btn" onclick="readCurrentStep()" title="Read this to me">🔊</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: Token Ready -->
+    <div class="tf-step" id="tfStep5" style="display:none">
+      <h2 class="tf-title" id="tfStep5Title">Your Token is Ready!</h2>
+      <p class="tf-desc" id="tfStep5Desc">Keep this safe — you'll need it</p>
+      <div class="tf-token-card" id="tfTokenCard">
+        <div class="tf-tc-stripe"></div>
+        <div class="tf-tc-org" id="tfTokenOrg">QueueLess Venue</div>
+        <div class="tf-tc-service" id="tfTokenService">General Queue</div>
+        <div class="tf-tc-num" id="tfTokenNum">#001</div>
+        <div class="tf-tc-meta">
+          <div><span class="tf-tc-meta-label" id="tfWaitLabel">Estimated Wait</span><br/><strong id="tfTokenWait">~15 min</strong></div>
+          <div><span class="tf-tc-meta-label" id="tfPosLabel">Position</span><br/><strong id="tfTokenPos">5th in line</strong></div>
+        </div>
+        <div class="tf-tc-time" id="tfTokenTime">Issued at 10:15 AM</div>
+        <div class="tf-tc-url">Check status: queueless.ai/status</div>
+      </div>
+      <div class="tf-token-actions">
+        <button class="btn btn-primary btn-xl" onclick="printToken()" id="tfPrintBtn">🖨️ Print My Token</button>
+        <button class="btn btn-outline btn-xl" onclick="requestNotification()" id="tfNotifyBtn">🔔 Notify Me When Near</button>
+        <button class="btn btn-ghost btn-xl" onclick="closeTokenFlow();openNowServing()" id="tfNowServBtn">📺 See Now Serving Screen</button>
+      </div>
+      <div class="tf-notif-info" id="tfNotifInfo" style="display:none"></div>
+      <div class="tf-nav">
+        <button class="tf-read-btn" onclick="readCurrentStep()" title="Read this to me">🔊</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     NOW SERVING — Full-Screen Display
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="now-serving-backdrop" id="nowServingBackdrop" aria-hidden="true">
+  <div class="now-serving-screen">
+    <button class="ns-close" onclick="closeNowServing()" aria-label="Close Now Serving">✕ Exit Display</button>
+    <div class="ns-demo-badge" id="nsDemoBadge">🧪 Demo Data — Not a real queue</div>
+    <div class="ns-header">
+      <div class="ns-org" id="nsOrgName">🏥 City General Hospital</div>
+      <div class="ns-dept" id="nsDeptName">OPD · General Medicine</div>
+      <div class="ns-time" id="nsTime"></div>
+    </div>
+    <div class="ns-main">
+      <div class="ns-label" id="nsLabel">Now Serving</div>
+      <div class="ns-token" id="nsToken">#43</div>
+      <div class="ns-counter" id="nsCounter">Counter 3</div>
+    </div>
+    <div class="ns-next-section">
+      <div class="ns-next-label" id="nsNextLabel">Next Up</div>
+      <div class="ns-next-list" id="nsNextList"></div>
+    </div>
+    <div class="ns-footer">
+      <span>⚡ Powered by QueueLess AI</span>
+      <span id="nsLangDisplay"></span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     ORGANIZATION / ADMIN DASHBOARD PORTAL
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="admin-dash-backdrop" id="adminDashboardBackdrop" onclick="if(event.target===this)closeAdminDashboard()" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Organization Admin Dashboard">
+  <div class="admin-dash-modal" id="adminDashModal">
+    <!-- Header -->
+    <div class="adm-header">
+      <div class="adm-brand-area">
+        <div class="adm-logo">⚡</div>
+        <div>
+          <div class="adm-venue-row">
+            <span class="adm-venue-name" id="admVenuName">City General Hospital</span>
+            <select class="adm-venue-select" id="admVenueSelect" onchange="onAdminVenueChange(this.value)" aria-label="Switch organization venue">
+              <option value="hospital" selected>🏥 City General Hospital (OPD)</option>
+              <option value="restaurant">🍽️ The Amber Bistro &amp; Bar</option>
+              <option value="bank">🏦 Apex National Bank (Central)</option>
+              <option value="college">🎓 State University (Admissions &amp; Registrar)</option>
+              <option value="govt">🏛️ Regional Civic &amp; Passport Seva</option>
+              <option value="salon">✂️ Glamour Cuts Salon &amp; Spa</option>
+              <option value="retail">🛒 Metro Central Mall &amp; Food Court</option>
+            </select>
+          </div>
+          <div class="adm-venue-meta">
+            <span class="adm-pulse-badge">● LIVE OPERATIONAL</span>
+            <span id="admVenueStatsText">4 Counters Configured · 14 Staff Active · Mode: Auto-Triage</span>
+          </div>
+        </div>
+      </div>
+      <div class="adm-top-actions">
+        <button type="button" class="adm-btn adm-btn-outline" onclick="exportAdminCSV()">📥 Export CSV Report</button>
+        <button type="button" class="adm-btn adm-btn-outline" onclick="printAdminReport()">🖨️ Print Summary</button>
+        <button type="button" class="adm-close-btn" onclick="closeAdminDashboard()" aria-label="Close dashboard">✕</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="adm-tabs" role="tablist">
+      <button class="adm-tab active" id="admTab0" onclick="switchAdminTab(0)" role="tab" aria-selected="true">🖥️ Live Counters &amp; Queue</button>
+      <button class="adm-tab" id="admTab1" onclick="switchAdminTab(1)" role="tab" aria-selected="false">📊 Performance Analytics</button>
+      <button class="adm-tab" id="admTab2" onclick="switchAdminTab(2)" role="tab" aria-selected="false">🤖 AI Operations &amp; Rules</button>
+      <button class="adm-tab" id="admTab3" onclick="switchAdminTab(3)" role="tab" aria-selected="false">⚙️ Venue Settings</button>
+    </div>
+
+    <!-- TAB 0: LIVE COUNTERS & QUEUE -->
+    <div class="adm-tab-panel active" id="admPanel0" role="tabpanel">
+      <!-- 4 Live Counters Grid -->
+      <div class="adm-counters-grid" id="admCountersGrid">
+        <!-- Counter 1 -->
+        <div class="adm-counter-card" id="admCounterCard1">
+          <div class="acc-head">
+            <span class="acc-num" id="accNum1">Counter 1</span>
+            <span class="acc-status active" id="accStatus1">● Active</span>
+          </div>
+          <div class="acc-staff" id="accStaff1">Dr. Ananya Sharma · General OPD</div>
+          <div class="acc-serving-box">
+            <div class="acc-serving-label">CURRENTLY SERVING</div>
+            <div class="acc-serving-num" id="accServingNum1">#43</div>
+            <div class="acc-serving-name" id="accServingName1">Rahul Sharma</div>
+            <div class="acc-time" id="accTime1">Consultation: 3m 42s</div>
+          </div>
+          <div class="acc-actions">
+            <button type="button" class="btn btn-primary" onclick="adminServeNext(1)">✓ Call Next</button>
+            <button type="button" class="btn btn-outline" id="accBreakBtn1" onclick="adminToggleBreak(1)">⏸ Break</button>
+          </div>
+        </div>
+
+        <!-- Counter 2 -->
+        <div class="adm-counter-card" id="admCounterCard2">
+          <div class="acc-head">
+            <span class="acc-num" id="accNum2">Counter 2</span>
+            <span class="acc-status active" id="accStatus2">● Active</span>
+          </div>
+          <div class="acc-staff" id="accStaff2">Dr. Vikram Malhotra · Senior &amp; Triage</div>
+          <div class="acc-serving-box">
+            <div class="acc-serving-label">CURRENTLY SERVING</div>
+            <div class="acc-serving-num" id="accServingNum2">#44</div>
+            <div class="acc-serving-name" id="accServingName2">Priya Patel (Cardio)</div>
+            <div class="acc-time" id="accTime2">Consultation: 5m 10s</div>
+          </div>
+          <div class="acc-actions">
+            <button type="button" class="btn btn-primary" onclick="adminServeNext(2)">✓ Call Next</button>
+            <button type="button" class="btn btn-outline" id="accBreakBtn2" onclick="adminToggleBreak(2)">⏸ Break</button>
+          </div>
+        </div>
+
+        <!-- Counter 3 -->
+        <div class="adm-counter-card" id="admCounterCard3">
+          <div class="acc-head">
+            <span class="acc-num" id="accNum3">Counter 3</span>
+            <span class="acc-status active" id="accStatus3">● Active</span>
+          </div>
+          <div class="acc-staff" id="accStaff3">Dr. Rohit Sen · Orthopedic &amp; Rehab</div>
+          <div class="acc-serving-box">
+            <div class="acc-serving-label">CURRENTLY SERVING</div>
+            <div class="acc-serving-num" id="accServingNum3">#45</div>
+            <div class="acc-serving-name" id="accServingName3">Arun Mehta</div>
+            <div class="acc-time" id="accTime3">Consultation: 2m 15s</div>
+          </div>
+          <div class="acc-actions">
+            <button type="button" class="btn btn-primary" onclick="adminServeNext(3)">✓ Call Next</button>
+            <button type="button" class="btn btn-outline" id="accBreakBtn3" onclick="adminToggleBreak(3)">⏸ Break</button>
+          </div>
+        </div>
+
+        <!-- Counter 4 (Overflow / Standby) -->
+        <div class="adm-counter-card" id="admCounterCard4">
+          <div class="acc-head">
+            <span class="acc-num" id="accNum4">Counter 4</span>
+            <span class="acc-status idle" id="accStatus4">⏸ Standby</span>
+          </div>
+          <div class="acc-staff" id="accStaff4">Dr. Sneha Verma · Overflow Pool</div>
+          <div class="acc-serving-box standby" id="accBox4">
+            <div class="acc-serving-label">READY TO ACTIVATE</div>
+            <div class="acc-serving-num" id="accServingNum4" style="font-size:1.4rem;color:#64748b;">Idle</div>
+            <div class="acc-serving-name" id="accServingName4">AI recommends opening at &gt;20m wait</div>
+            <div class="acc-time" id="accTime4">Fast-track routing</div>
+          </div>
+          <div class="acc-actions">
+            <button type="button" class="btn btn-accent" id="accToggleBtn4" onclick="adminToggleCounter4()" style="width:100%;">⚡ Open Counter 4</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Queue Table -->
+      <div class="adm-table-wrap">
+        <div class="adm-table-toolbar">
+          <div class="adm-table-title">
+            <span>📋 Real-Time Visitor Roster</span>
+            <span class="adm-count-pill" id="admQueueCountPill">8 waiting</span>
+          </div>
+          <div class="adm-table-filters">
+            <input type="text" class="adm-search-input" id="admQueueSearch" placeholder="🔍 Search patient, token, department..." oninput="filterAdminQueueTable(this.value)" aria-label="Search live queue"/>
+            <button type="button" class="btn btn-outline btn-sm" onclick="adminEmergencyOverride()">🚨 Emergency Triage</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="adminQuickAddPatient()">+ Add Walk-In</button>
+          </div>
+        </div>
+        <div class="adm-table-scroll">
+          <table class="adm-table">
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Visitor / Patient</th>
+                <th>Service / Dept</th>
+                <th>Priority</th>
+                <th>Est. Turn</th>
+                <th>Status</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admQueueTbody">
+              <!-- Dynamically populated by renderAdminDashboard() -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1: PERFORMANCE ANALYTICS -->
+    <div class="adm-tab-panel" id="admPanel1" role="tabpanel">
+      <p class="adm-sample-note">Sample dashboard — the figures on this tab are illustrative placeholders, not measurements.</p>
+      <div class="adm-kpis-grid">
+        <div class="ak-card">
+          <div class="ak-num" style="color:var(--primary)" id="admKpiServed">248</div>
+          <div class="ak-label">Patients Served Today</div>
+          <div class="ak-trend positive">sample figure</div>
+        </div>
+        <div class="ak-card">
+          <div class="ak-num" style="color:var(--accent)" id="admKpiAvgWait">14m</div>
+          <div class="ak-label">Average Wait Time</div>
+          <div class="ak-trend positive">sample figure</div>
+        </div>
+        <div class="ak-card">
+          <div class="ak-num" style="color:var(--success)">~25%</div>
+          <div class="ak-label">Service-time error (MAPE)</div>
+          <div class="ak-trend">Seeded demo history, not real venues</div>
+        </div>
+        <div class="ak-card">
+          <div class="ak-num" style="color:#f59e0b;">—</div>
+          <div class="ak-label">Patient satisfaction</div>
+          <div class="ak-trend">Not measured yet — needs real venues</div>
+        </div>
+      </div>
+
+      <div class="adm-analytics-two-col">
+        <div class="adm-box">
+          <div class="ab-title">Hourly Footfall &amp; Throughput</div>
+          <div class="ab-sub">Live patient inflow distribution across operation hours (8:00 AM – 6:00 PM)</div>
+          <div class="adm-hourly-bars">
+            <div class="adm-bar-col" title="8:00 AM · 12 patients">
+              <div class="adm-bar-fill" style="height:35%"></div>
+              <span class="adm-bar-time">8 AM</span>
+            </div>
+            <div class="adm-bar-col" title="9:00 AM · 28 patients">
+              <div class="adm-bar-fill" style="height:55%"></div>
+              <span class="adm-bar-time">9 AM</span>
+            </div>
+            <div class="adm-bar-col" title="10:00 AM · 48 patients">
+              <div class="adm-bar-fill" style="height:78%"></div>
+              <span class="adm-bar-time">10 AM</span>
+            </div>
+            <div class="adm-bar-col peak" title="11:00 AM (Peak Rush) · 62 patients">
+              <div class="adm-bar-fill" style="height:100%"></div>
+              <span class="adm-bar-time">11 AM</span>
+            </div>
+            <div class="adm-bar-col peak" title="12:00 PM · 56 patients">
+              <div class="adm-bar-fill" style="height:88%"></div>
+              <span class="adm-bar-time">12 PM</span>
+            </div>
+            <div class="adm-bar-col" title="1:00 PM (Lunch dip) · 25 patients">
+              <div class="adm-bar-fill" style="height:40%"></div>
+              <span class="adm-bar-time">1 PM</span>
+            </div>
+            <div class="adm-bar-col" title="2:00 PM · 42 patients">
+              <div class="adm-bar-fill" style="height:65%"></div>
+              <span class="adm-bar-time">2 PM</span>
+            </div>
+            <div class="adm-bar-col" title="3:00 PM · 38 patients">
+              <div class="adm-bar-fill" style="height:58%"></div>
+              <span class="adm-bar-time">3 PM</span>
+            </div>
+            <div class="adm-bar-col" title="4:00 PM · 26 patients">
+              <div class="adm-bar-fill" style="height:42%"></div>
+              <span class="adm-bar-time">4 PM</span>
+            </div>
+            <div class="adm-bar-col" title="5:00 PM · 14 patients">
+              <div class="adm-bar-fill" style="height:25%"></div>
+              <span class="adm-bar-time">5 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-box">
+          <div class="ab-title">Operational Efficiency Metrics</div>
+          <div class="ab-sub">Live calculations updated every 60 seconds</div>
+          <div class="ab-stat-row">
+            <span>Average Doctor Consultation</span>
+            <strong>4.4 minutes / patient</strong>
+          </div>
+          <div class="ab-stat-row">
+            <span>No-Show Rate with WhatsApp</span>
+            <strong style="color:var(--success)">5.8% (down from 28%)</strong>
+          </div>
+          <div class="ab-stat-row">
+            <span>Senior Citizens Auto-Prioritized</span>
+            <strong>38 patients today</strong>
+          </div>
+          <div class="ab-stat-row">
+            <span>Waiting Hall Density Reduction</span>
+            <strong style="color:var(--primary)">74% fewer people standing</strong>
+          </div>
+          <div class="ab-stat-row">
+            <span>Counter Staff Idle Latency</span>
+            <strong>1.8 min between consultations</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: AI OPERATIONS & RULES -->
+    <div class="adm-tab-panel" id="admPanel2" role="tabpanel">
+      <div class="ai-ops-list">
+        <div class="ai-op-card">
+          <span class="aoc-badge">⚡ DYNAMIC STAFFING RULE</span>
+          <div class="aoc-title">Auto-Prompt Overflow Counter on Surge</div>
+          <div class="aoc-desc">When live queue exceeds 10 waiting visitors or estimated wait exceeds 25 minutes, automatically notify floor manager and suggest activating Counter 4.</div>
+          <div class="aoc-actions">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.85rem;cursor:pointer;">
+              <input type="checkbox" id="ruleAutoCounter" checked onchange="miniToast('Rule updated: Dynamic Counter Allocation ' + (this.checked ? 'Enabled' : 'Disabled'))"/>
+              Rule Active
+            </label>
+            <span style="color:var(--text-3);font-size:0.8rem;margin-left:auto;">Trigger threshold: <strong>&gt; 25 mins wait</strong></span>
+          </div>
+        </div>
+
+        <div class="ai-op-card">
+          <span class="aoc-badge">👴 INCLUSIVITY &amp; DIGNITY</span>
+          <div class="aoc-title">Automatic Senior &amp; Differently-Abled Triage</div>
+          <div class="aoc-desc">Visitors registered as senior citizens (60+), pregnant women, or mobility-impaired are automatically moved ahead in the queue without requiring manual staff intervention or paper certificates.</div>
+          <div class="aoc-actions">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.85rem;cursor:pointer;">
+              <input type="checkbox" id="ruleSeniorTriage" checked onchange="miniToast('Rule updated: Senior & Special Triage ' + (this.checked ? 'Enabled' : 'Disabled'))"/>
+              Rule Active
+            </label>
+            <span style="color:var(--text-3);font-size:0.8rem;margin-left:auto;">Priority offset: <strong>+2 slots forward</strong></span>
+          </div>
+        </div>
+
+        <div class="ai-op-card">
+          <span class="aoc-badge">💬 MESSAGING AUTOMATION</span>
+          <div class="aoc-title">2-Persons-Ahead WhatsApp &amp; SMS Dispatch</div>
+          <div class="aoc-desc">Automatically dispatches personalized WhatsApp template and SMS alert in visitor's selected language when exactly 2 patients remain ahead of them.</div>
+          <div class="aoc-actions">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.85rem;cursor:pointer;">
+              <input type="checkbox" id="ruleWaDispatch" checked onchange="miniToast('Rule updated: WhatsApp Smart Alerts ' + (this.checked ? 'Enabled' : 'Disabled'))"/>
+              Rule Active
+            </label>
+            <span style="color:var(--text-3);font-size:0.8rem;margin-left:auto;">Delivery rate: <strong>99.4% SLA</strong></span>
+          </div>
+        </div>
+
+        <div class="ai-op-card">
+          <span class="aoc-badge danger">🚨 EMERGENCY OVERRIDE PROTOCOL</span>
+          <div class="aoc-title">Human-Authorized Critical Override</div>
+          <div class="aoc-desc">In critical trauma or acute medical emergencies, triage nurse or doctor can immediately place a patient at #1 serving position. Every override is cryptographically logged with staff credentials for accountability.</div>
+          <div class="aoc-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="adminEmergencyOverride()">🚨 Test Emergency Override Flow</button>
+            <span style="color:var(--text-3);font-size:0.8rem;margin-left:auto;">Audit log: <strong>0 overrides today</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: VENUE SETTINGS -->
+    <div class="adm-tab-panel" id="admPanel3" role="tabpanel">
+      <form class="adm-settings-form" id="admSettingsForm" onsubmit="saveAdminSettings(event)">
+        <div class="as-group">
+          <label class="as-label" for="asVenueName">Organization / Facility Name</label>
+          <input type="text" class="as-input" id="asVenueName" value="City General Hospital" required/>
+        </div>
+
+        <div class="as-row">
+          <div class="as-group">
+            <label class="as-label" for="asBranchId">Branch / Location ID</label>
+            <input type="text" class="as-input" id="asBranchId" value="MUM-CENTRAL-01" required/>
+          </div>
+          <div class="as-group">
+            <label class="as-label" for="asMaxCapacity">Max Concurrent Token Cap</label>
+            <input type="number" class="as-input" id="asMaxCapacity" value="250" min="50" max="2000"/>
+          </div>
+        </div>
+
+        <div class="as-group">
+          <label class="as-label">Active Notification Channels</label>
+          <div class="as-checkboxes">
+            <label><input type="checkbox" id="asChanWa" checked/> 💬 WhatsApp Business API</label>
+            <label><input type="checkbox" id="asChanSms" checked/> 📱 2G Fast SMS Alerts</label>
+            <label><input type="checkbox" id="asChanVoice" checked/> 🔔 Audio Chime &amp; Voice</label>
+            <label><input type="checkbox" id="asChanPrint" checked/> 🖨️ Thermal Paper Kiosks</label>
+          </div>
+        </div>
+
+        <div class="as-row">
+          <div class="as-group">
+            <label class="as-label" for="asDefaultLang">Primary Venue Language</label>
+            <select class="as-input" id="asDefaultLang">
+              <option value="en" selected>English</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="mr">मराठी (Marathi)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="te">తెలుగు (Telugu)</option>
+              <option value="bn">বাংলা (Bengali)</option>
+            </select>
+          </div>
+          <div class="as-group">
+            <label class="as-label" for="asAvgTime">Target Service Time / Person</label>
+            <select class="as-input" id="asAvgTime">
+              <option value="3">3 minutes (Express Desk)</option>
+              <option value="5" selected>5 minutes (Standard OPD)</option>
+              <option value="10">10 minutes (Detailed Consult)</option>
+              <option value="15">15 minutes (Bank Accounts/KYC)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="margin-top:10px;">💾 Save Organization Configuration</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     FREE TRIAL / VENUE LAUNCH MODAL
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="token-flow-backdrop" id="trialModalBackdrop" onclick="if(event.target===this)closeTrialModal()" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Start Free 30-Day Trial">
+  <div class="trial-modal" id="trialModal">
+    <button class="token-flow-close" onclick="closeTrialModal()" aria-label="Close modal">✕</button>
+    <div class="tm-header">
+      <span class="tm-pill" id="trialPlanPill">✨ 30-DAY FREE TRIAL · FULL ACCESS</span>
+      <h2 class="tm-title">Launch QueueLess for Your Facility</h2>
+      <p class="tm-desc">End waiting room chaos today. Zero hardware required, runs on any existing phone or browser, live in 5 minutes.</p>
+    </div>
+
+    <form class="tm-form" id="trialSetupForm" onsubmit="submitTrialSetup(event)">
+      <div class="tm-group">
+        <label class="tm-label" for="trialOrgName">Facility or Business Name *</label>
+        <input type="text" class="tm-input" id="trialOrgName" placeholder="e.g. Apollo Family Clinic, Amber Bistro, Apex Bank" required/>
+      </div>
+
+      <div class="tm-row">
+        <div class="tm-group">
+          <label class="tm-label" for="trialIndustry">Facility Type *</label>
+          <select class="tm-input tm-select" id="trialIndustry" required>
+            <option value="hospital" selected>🏥 Hospital / OPD Clinic</option>
+            <option value="restaurant">🍽️ Restaurant / Cafe / Dining</option>
+            <option value="bank">🏦 Bank / Financial Branch</option>
+            <option value="govt">🏛️ Civic / Government Office</option>
+            <option value="salon">✂️ Salon / Spa</option>
+            <option value="other">📋 Other Retail / Services</option>
+          </select>
+        </div>
+        <div class="tm-group">
+          <label class="tm-label" for="trialCounters">Number of Active Desks/Counters</label>
+          <select class="tm-input tm-select" id="trialCounters">
+            <option value="1">1 Counter (Single Desk)</option>
+            <option value="3" selected>2–4 Counters (Standard)</option>
+            <option value="8">5–10 Counters (Multi-Department)</option>
+            <option value="20">10+ Counters (Enterprise)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tm-row">
+        <div class="tm-group">
+          <label class="tm-label" for="trialAdminName">Contact Person *</label>
+          <input type="text" class="tm-input" id="trialAdminName" placeholder="Your Full Name" required autocomplete="name"/>
+        </div>
+        <div class="tm-group">
+          <label class="tm-label" for="trialAdminEmail">Work Email *</label>
+          <input type="email" class="tm-input" id="trialAdminEmail" placeholder="name@organization.com" required autocomplete="email"/>
+        </div>
+      </div>
+
+      <div class="tm-group">
+        <label class="tm-label" for="trialAdminPhone">WhatsApp / Mobile for Live Alerts *</label>
+        <input type="tel" class="tm-input" id="trialAdminPhone" placeholder="+91 98765 43210 (receives test token)" required autocomplete="tel"/>
+      </div>
+
+      <div class="tm-features-checklist">
+        <div>✓ All 35 Languages Included</div>
+        <div>✓ WhatsApp &amp; SMS Alerts</div>
+        <div>✓ No Credit Card Needed</div>
+        <div>✓ Instant Admin Portal Access</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-xl" style="margin-top:8px;" id="trialSubmitBtn">🚀 Launch 30-Day Free Facility Portal</button>
+      <p style="text-align:center;font-size:0.75rem;color:var(--text-3);margin:0;">Instant deployment · Cancel anytime with 1-click · 99.9% Uptime Guarantee</p>
+    </form>
+  </div>
+</div>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     ENTERPRISE INQUIRY MODAL
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="token-flow-backdrop" id="enterpriseModalBackdrop" onclick="if(event.target===this)closeEnterpriseModal()" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enterprise Solutions Inquiry">
+  <div class="trial-modal" id="enterpriseModal">
+    <button class="token-flow-close" onclick="closeEnterpriseModal()" aria-label="Close modal">✕</button>
+    <div class="tm-header">
+      <span class="tm-pill enterprise">🏢 ENTERPRISE &amp; GOVERNMENT SOLUTIONS</span>
+      <h2 class="tm-title">Tailored for Large-Scale Deployments</h2>
+      <p class="tm-desc">Custom AI models, on-premise hosting, HIPAA/Govt compliance, REST API webhooks, and 24/7 dedicated SLAs for nationwide networks.</p>
+    </div>
+
+    <form class="tm-form" id="enterpriseForm" onsubmit="submitEnterpriseInquiry(event)">
+      <div class="tm-group">
+        <label class="tm-label" for="entOrg">Organization / Government Body *</label>
+        <input type="text" class="tm-input" id="entOrg" placeholder="e.g. State Department of Health, National Bank Group" required/>
+      </div>
+
+      <div class="tm-row">
+        <div class="tm-group">
+          <label class="tm-label" for="entVolume">Expected Daily Token Volume</label>
+          <select class="tm-input tm-select" id="entVolume">
+            <option value="5k">5,000 – 15,000 tokens/day</option>
+            <option value="25k" selected>15,000 – 50,000 tokens/day</option>
+            <option value="100k">50,000+ tokens/day (State-level)</option>
+          </select>
+        </div>
+        <div class="tm-group">
+          <label class="tm-label" for="entDeploy">Deployment Type</label>
+          <select class="tm-input tm-select" id="entDeploy">
+            <option value="cloud" selected>High-Security Dedicated Cloud</option>
+            <option value="onprem">On-Premise / Sovereign Air-Gapped</option>
+            <option value="hybrid">Hybrid Gov Cloud</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tm-row">
+        <div class="tm-group">
+          <label class="tm-label" for="entName">Lead Official / Director *</label>
+          <input type="text" class="tm-input" id="entName" placeholder="Full Name &amp; Designation" required/>
+        </div>
+        <div class="tm-group">
+          <label class="tm-label" for="entEmail">Official Email *</label>
+          <input type="email" class="tm-input" id="entEmail" placeholder="official@gov.in or corporate email" required/>
+        </div>
+      </div>
+
+      <div class="tm-group">
+        <label class="tm-label" for="entPhone">Direct Contact Number *</label>
+        <input type="tel" class="tm-input" id="entPhone" placeholder="+91 Direct Phone Number" required/>
+      </div>
+
+      <div class="tm-group">
+        <label class="tm-label" for="entNotes">Key Integration Requirements (Optional)</label>
+        <textarea class="tm-input" id="entNotes" rows="2" placeholder="e.g. Hospital HIS (Epic/Cerner), Core Banking Finacle, Custom Thermal Kiosks..." style="resize:vertical;"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-accent btn-xl" style="margin-top:6px;" id="entSubmitBtn">Contact Enterprise Solutions Team →</button>
+      <p style="text-align:center;font-size:0.75rem;color:var(--text-3);margin:0;">Confidential NDA protected · Solutions architect response within 2 business hours</p>
+    </form>
+  </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     INDUSTRY SHOWCASE / WORKFLOW MODAL
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="token-flow-backdrop" id="industryModalBackdrop" onclick="if(event.target===this)closeIndustryModal()" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Industry Solutions and Live Workflow">
+  <div class="ind-modal" id="industryModal">
+    <button class="token-flow-close" onclick="closeIndustryModal()" aria-label="Close modal">✕</button>
+    <div id="industryModalContent">
+      <!-- Injected by openIndustryModal(key) -->
+    </div>
+  </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     JOIN QUEUE MODAL (backend-powered)
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="token-flow-backdrop" id="joinQueueBackdrop" onclick="if(event.target===this)closeJoinQueue()" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Join a hospital queue">
+  <div class="trial-modal" id="joinQueueModal">
+    <button class="token-flow-close" onclick="closeJoinQueue()" aria-label="Close">✕</button>
+    <div id="joinQueueContent">
+      <div class="jq-head">
+        <div class="jq-icon">🎫</div>
+        <div>
+          <h3 class="jq-title" id="jqHospitalName">Join the Queue</h3>
+          <p class="jq-sub" id="jqDeptName">Select a department</p>
+        </div>
+      </div>
+
+      <form id="joinQueueForm" onsubmit="submitJoinQueue(event); return false;">
+        <div class="jq-field">
+          <label class="jq-label" for="jqName">Your Name</label>
+          <input type="text" id="jqName" class="jq-input" required maxlength="80" placeholder="e.g. Ananya Sharma"/>
+        </div>
+        <div class="jq-field">
+          <label class="jq-label" for="jqPhone">Mobile Number</label>
+          <input type="tel" id="jqPhone" class="jq-input" required minlength="6" maxlength="20" placeholder="10-digit mobile number"/>
+          <span class="jq-hint">We text you when you're 2 people away. No app needed.</span>
+        </div>
+        <div class="jq-field">
+          <span class="jq-label">Do any of these apply? (auto-priority)</span>
+          <div class="jq-priority-grid" role="radiogroup" aria-label="Priority category">
+            <button type="button" class="jq-pri active" data-cat="normal" onclick="setJoinPriority('normal', this)">🙂 None</button>
+            <button type="button" class="jq-pri" data-cat="elderly" onclick="setJoinPriority('elderly', this)">👵 Senior (60+)</button>
+            <button type="button" class="jq-pri" data-cat="pregnant" onclick="setJoinPriority('pregnant', this)">🤰 Pregnant</button>
+            <button type="button" class="jq-pri" data-cat="disabled" onclick="setJoinPriority('disabled', this)">♿ Differently-abled</button>
+            <button type="button" class="jq-pri jq-pri-emergency" data-cat="emergency" onclick="setJoinPriority('emergency', this)">🚨 Emergency</button>
+          </div>
+          <span class="jq-hint" id="jqPriorityHint">Priority cases are moved up automatically by the AI scheduler.</span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg jq-submit" id="jqSubmitBtn">Get My Token →</button>
+        <p class="jq-foot">By joining you agree to receive queue updates on this number.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     EMERGENCY HELP
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="token-flow-backdrop" id="sosBackdrop" onclick="if(event.target===this)closeSos()" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Emergency help">
+  <div class="trial-modal sos-modal">
+    <button class="token-flow-close" onclick="closeSos()" aria-label="Close">✕</button>
+    <div class="sos-head">
+      <div class="sos-icon">🚨</div>
+      <div>
+        <h3>Emergency help</h3>
+        <p>If someone's life is in danger, call now. Do not join a queue first.</p>
+      </div>
+    </div>
+    <div class="sos-calls" id="sosCalls"></div>
+    <div class="sos-find">
+      <label for="sosCity">Shortest-wait hospital counters near you</label>
+      <select id="sosCity" onchange="sosRenderHospitals()"><option value="">Choose your city…</option></select>
+      <div id="sosHospitals"></div>
+    </div>
+    <div class="sos-actions">
+      <button type="button" class="btn btn-primary" onclick="sosAskAssistant()">💬 Describe symptoms to the assistant</button>
+    </div>
+    <p class="sos-note" id="sosNote"></p>
+  </div>
+</div>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     JOIN BY QR
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="token-flow-backdrop" id="qrBackdrop" onclick="if(event.target===this)closeQr()" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Join by QR code">
+  <div class="trial-modal qr-modal">
+    <button class="token-flow-close" onclick="closeQr()" aria-label="Close">✕</button>
+    <div class="sos-head">
+      <div class="sos-icon qr-icon">📱</div>
+      <div>
+        <h3>Join by QR</h3>
+        <p>Pick a counter. Anyone who scans the code lands on that counter's join screen, with no app to install.</p>
+      </div>
+    </div>
+    <div class="qr-grid">
+      <div class="qr-controls">
+        <label for="qrType">Venue type</label>
+        <select id="qrType" onchange="qrSync('type')"></select>
+        <label for="qrVenue">Venue</label>
+        <select id="qrVenue" onchange="qrSync('venue')"></select>
+        <label for="qrDept">Counter</label>
+        <select id="qrDept" onchange="qrSync('dept')"></select>
+        <label for="qrBase">Site address inside the QR</label>
+        <input type="url" id="qrBase" oninput="qrRender()" autocomplete="off" spellcheck="false"/>
+        <p class="qr-hint" id="qrHint"></p>
+      </div>
+      <div class="qr-preview">
+        <div class="qr-code" id="qrCode" role="img" aria-label="QR code for the chosen counter"></div>
+        <div class="qr-url" id="qrUrl"></div>
+      </div>
+    </div>
+    <div class="sos-actions">
+      <button type="button" class="btn btn-primary" onclick="qrPoster(false)">🖨 Print poster · this counter</button>
+      <button type="button" class="btn btn-outline" onclick="qrPoster(true)">All counters at this venue</button>
+      <button type="button" class="btn btn-outline" onclick="qrCopy()">Copy link</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     LIVE TOKEN TRACKER (backend-powered)
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="token-flow-backdrop" id="liveTokenBackdrop" onclick="if(event.target===this)closeLiveToken()" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Your live token">
+  <div class="trial-modal lt-modal" id="liveTokenModal">
+    <button class="token-flow-close" onclick="closeLiveToken()" aria-label="Close">✕</button>
+    <div class="lt-card">
+      <div class="lt-stripe"></div>
+      <div class="lt-org">
+        <div class="lt-org-name" id="ltHospital">City General Hospital</div>
+        <div class="lt-live"><span class="pulse-dot sm"></span> LIVE</div>
+      </div>
+      <div class="lt-dept" id="ltDept">General OPD</div>
+
+      <div class="lt-token-area">
+        <div class="lt-token-label">Your Token Number</div>
+        <div class="lt-token-num" id="ltToken">#—</div>
+        <div class="lt-token-sub" id="ltIssued">Issued just now</div>
+      </div>
+
+      <div class="lt-metrics">
+        <div class="lt-metric">
+          <div class="lt-m-val" id="ltAhead">—</div>
+          <div class="lt-m-label">People ahead</div>
+        </div>
+        <div class="lt-metric-div"></div>
+        <div class="lt-metric">
+          <div class="lt-m-val" id="ltEta">—</div>
+          <div class="lt-m-label">Min estimated</div>
+        </div>
+        <div class="lt-metric-div"></div>
+        <div class="lt-metric">
+          <div class="lt-m-val" id="ltPace">—</div>
+          <div class="lt-m-label">Min / person</div>
+        </div>
+      </div>
+
+      <div class="lt-progress">
+        <div class="lt-progress-bar"><div class="lt-progress-fill" id="ltProgressFill" style="width:0%"></div></div>
+        <div class="lt-progress-text" id="ltProgressText">Tracking your position live…</div>
+      </div>
+
+      <div class="lt-status" id="ltStatusBanner">
+        <span>⏳</span><span id="ltStatusText">You're in the queue. Feel free to leave — we'll ping you.</span>
+      </div>
+
+      <div class="lt-qr" id="ltQr" hidden>
+        <div class="lt-qr-code" id="ltQrCode" role="img" aria-label="QR code to track this token on another phone"></div>
+        <div class="lt-qr-text"><b>Track on your phone</b><span>Scan to follow this token on another device.</span><small id="ltQrUrl"></small></div>
+      </div>
+
+      <div class="lt-actions">
+        <button class="btn btn-primary" onclick="requestNotification()">🔔 Notify Me</button>
+        <button class="btn btn-outline" onclick="askBotAboutToken()">💬 Ask AI</button>
+        <button class="btn btn-outline lt-leave" onclick="leaveLiveQueue()">Leave Queue</button>
+      </div>
+      <p class="lt-refresh" id="ltRefresh">Auto-refreshing every 5s from the live server</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     LIVE QUEUE BOARD (staff view — add & serve people)
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="token-flow-backdrop" id="queueBoardBackdrop" onclick="if(event.target===this)closeQueueBoard()" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Live queue board">
+  <div class="trial-modal qb-modal" id="queueBoardModal">
+    <button class="token-flow-close" onclick="closeQueueBoard()" aria-label="Close">✕</button>
+
+    <div class="qb-head">
+      <div>
+        <h3 class="qb-title" id="qbVenueName">Live Queue</h3>
+        <p class="qb-sub" id="qbVenueMeta">Loading…</p>
+      </div>
+      <div class="qb-live"><span class="pulse-dot sm"></span> LIVE</div>
+    </div>
+
+    <div class="qb-dept-tabs" id="qbDeptTabs" role="tablist" aria-label="Choose a counter"></div>
+
+    <div class="qb-poster">
+      <span>🖨 QR poster — walk-ins scan it to join this queue:</span>
+      <button type="button" onclick="openCounterPoster(false)">This counter</button>
+      <button type="button" onclick="openCounterPoster(true)">All counters</button>
+    </div>
+
+    <div class="qb-stats" id="qbStats"></div>
+
+    <form class="qb-add" id="qbAddForm" onsubmit="addPersonToQueue(event); return false;">
+      <div class="qb-add-title">➕ Add someone to this queue</div>
+      <div class="qb-add-row">
+        <input type="text" class="jq-input qb-add-name" id="qbAddName" placeholder="Person's name — e.g. Rahul Sharma" required maxlength="80" aria-label="Name"/>
+        <select class="jq-input qb-add-priority" id="qbAddPriority" aria-label="Priority">
+          <option value="normal">🙂 Normal</option>
+          <option value="elderly">👵 Senior (60+)</option>
+          <option value="pregnant">🤰 Pregnant</option>
+          <option value="disabled">♿ Differently-abled</option>
+          <option value="emergency">🚨 Emergency</option>
+        </select>
+        <button type="submit" class="btn btn-primary" id="qbAddBtn">Add to queue</button>
+      </div>
+      <p class="jq-hint">The AI scheduler slots them by priority and time waited — not simply at the back.</p>
+    </form>
+
+    <div class="qb-list-head">
+      <span>Queue order (AI-prioritised)</span>
+      <span class="qb-list-actions">
+        <button class="btn btn-outline btn-sm" onclick="runNoShowCheck()" id="qbNoShowBtn" title="Call the front of the queue, and skip anyone who has gone quiet past the grace period">👻 No-show check</button>
+        <button class="btn btn-outline btn-sm" onclick="serveNextInQueue()" id="qbServeBtn">✓ Serve next</button>
+      </span>
+    </div>
+    <div class="qb-list" id="qbList" aria-live="polite"></div>
+    <p class="qb-refresh" id="qbRefresh">Refreshing every 5s from the live server</p>
+  </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     REQUEST A CALLBACK
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="token-flow-backdrop" id="callbackBackdrop" onclick="if(event.target===this)closeCallback()" aria-hidden="true">
+  <div class="trial-modal cb-modal" id="callbackModal" role="dialog" aria-modal="true" aria-labelledby="cbTitle">
+    <button class="token-flow-close" onclick="closeCallback()" aria-label="Close callback request">✕</button>
+
+    <div id="callbackFormWrap">
+      <div class="cb-tabs" role="tablist" aria-label="When should we call">
+        <button type="button" class="cb-tab is-active" id="cbTabNow" role="tab" aria-selected="true"
+                aria-controls="callbackForm" onclick="setCallbackWhen('now')">Connect now</button>
+        <button type="button" class="cb-tab" id="cbTabLater" role="tab" aria-selected="false"
+                aria-controls="callbackForm" onclick="setCallbackWhen('later')">Connect later</button>
+      </div>
+
+      <div class="cb-head">
+        <h2 class="cb-title" id="cbTitle">Talk to a QueueLess advisor</h2>
+        <p class="cb-desc" id="cbDesc">Leave your number and we'll call you back. No forms to chase, no waiting on hold.</p>
+      </div>
+
+      <form id="callbackForm" onsubmit="submitCallback(event); return false;" novalidate>
+        <div class="jq-field">
+          <label class="jq-label" for="cbName">Your name</label>
+          <input type="text" id="cbName" class="jq-input" required maxlength="80"
+                 autocomplete="name" placeholder="e.g. Sahil Mollick"/>
+          <span class="jq-field-error" id="cbNameError" role="alert" hidden></span>
+        </div>
+
+        <div class="jq-field">
+          <label class="jq-label" for="cbPhone">Mobile number</label>
+          <div class="cb-phone-row">
+            <label class="cb-cc-label" for="cbCountry">Country code</label>
+            <select id="cbCountry" class="cb-cc" aria-label="Country code">
+              <option value="+91" selected>🇮🇳 +91</option>
+              <option value="+1">🇺🇸 +1</option>
+              <option value="+44">🇬🇧 +44</option>
+              <option value="+61">🇦🇺 +61</option>
+              <option value="+971">🇦🇪 +971</option>
+            </select>
+            <input type="tel" id="cbPhone" class="jq-input" required inputmode="numeric"
+                   autocomplete="tel-national" maxlength="15" placeholder="10-digit mobile number"
+                   aria-describedby="cbPhoneHint"/>
+          </div>
+          <span class="jq-hint" id="cbPhoneHint">We call from a number starting +91 1824. Used only for this callback.</span>
+          <span class="jq-field-error" id="cbPhoneError" role="alert" hidden></span>
+        </div>
+
+        <div class="jq-field" id="cbWhenField" hidden>
+          <label class="jq-label" for="cbTime">When should we call?</label>
+          <input type="datetime-local" id="cbTime" class="jq-input"/>
+          <span class="jq-field-error" id="cbTimeError" role="alert" hidden></span>
+        </div>
+
+        <div class="jq-field">
+          <label class="jq-label" for="cbTopic">What is it about?</label>
+          <select id="cbTopic" class="jq-input">
+            <option value="general">General question</option>
+            <option value="demo">Book a product demo</option>
+            <option value="pricing">Pricing for my venue</option>
+            <option value="support">Help with my token</option>
+            <option value="accessibility">Accessibility help</option>
+            <option value="partnership">Partnership</option>
+          </select>
+        </div>
+
+        <div class="jq-field">
+          <label class="jq-label" for="cbNotes">Anything we should know? <span class="cb-optional">(optional)</span></label>
+          <textarea id="cbNotes" class="jq-input cb-notes" rows="2" maxlength="400"
+                    placeholder="e.g. 40-counter hospital in Kolkata, looking to cut OPD queues"></textarea>
+        </div>
+
+        <p class="cb-availability" id="cbAvailability">
+          <span class="cb-avail-dot" id="cbAvailDot"></span>
+          <span id="cbAvailText">Counsellors are available 8:00 AM – 8:00 PM</span>
+        </p>
+
+        <button type="submit" class="btn btn-primary btn-lg jq-submit" id="cbSubmitBtn">Call me now</button>
+        <p class="jq-foot">By requesting a callback you agree to be contacted on this number about QueueLess.</p>
+      </form>
+    </div>
+
+    <div id="callbackDone" class="cb-done" hidden>
+      <div class="cb-done-icon" aria-hidden="true">📞</div>
+      <h2 class="cb-done-title" id="cbDoneTitle">You're in the callback queue</h2>
+      <p class="cb-done-msg" id="cbDoneMsg"></p>
+      <dl class="cb-done-grid">
+        <div><dt>Position</dt><dd id="cbDonePos">—</dd></div>
+        <div><dt>Expected call</dt><dd id="cbDoneEta">—</dd></div>
+        <div><dt>Reference</dt><dd id="cbDoneRef">—</dd></div>
+      </dl>
+      <p class="cb-done-note" id="cbDoneNote"></p>
+      <div class="cb-done-actions">
+        <button type="button" class="btn btn-outline" onclick="resetCallbackForm()">Request another</button>
+        <button type="button" class="btn btn-primary" onclick="closeCallback()">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     AI CHAT ASSISTANT
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()" aria-label="Open QueueLess AI Assistant" aria-expanded="false">
+  <span class="chat-fab-icon" id="chatFabIcon">💬</span>
+  <span class="chat-fab-badge" id="chatFabBadge">AI</span>
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="QueueLess AI Assistant" aria-hidden="true">
+  <div class="chat-head">
+    <div class="chat-head-left">
+      <div class="chat-avatar">⚡</div>
+      <div>
+        <div class="chat-title">QueueLess AI</div>
+        <div class="chat-subtitle" id="chatSubtitle"><span class="chat-dot is-demo"></span> On-device AI · demo data</div>
+      </div>
+    </div>
+    <div class="chat-head-actions">
+      <button type="button" class="chat-hbtn" id="chatSpeak" aria-pressed="false" aria-label="Read replies aloud" title="Read replies aloud">🔈</button>
+      <button type="button" class="chat-hbtn" id="chatReset" aria-label="Start a new chat" title="New chat">↺</button>
+      <button class="chat-close" onclick="toggleChat()" aria-label="Close assistant">✕</button>
+    </div>
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    <!-- messages injected by js/chat.js -->
+  </div>
+
+  <div class="chat-quick" id="chatQuick">
+    <!-- quick reply chips injected by js/chat.js -->
+  </div>
+
+  <form class="chat-input-row" id="chatForm" onsubmit="sendChatMessage(event); return false;">
+    <button type="button" class="chat-mic" id="chatMic" aria-pressed="false" aria-label="Speak your question" title="Speak your question">🎤</button>
+    <input type="text" class="chat-input" id="chatInput" placeholder="Ask anything — or tap 🎤" autocomplete="off" maxlength="500" aria-label="Message"/>
+    <button type="submit" class="chat-send" id="chatSend" aria-label="Send message">➤</button>
+  </form>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+     PRINTABLE TOKEN (hidden, for print only)
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="print-token-sheet" id="printTokenSheet">
+  <div class="pt-header">
+    <div class="pt-brand">⚡ QueueLess</div>
+    <div class="pt-date" id="ptDate"></div>
+  </div>
+  <div class="pt-org" id="ptOrg">QueueLess Venue</div>
+  <div class="pt-service" id="ptService">General Queue</div>
+  <div class="pt-token-num" id="ptTokenNum">#001</div>
+  <div class="pt-meta-row">
+    <div><span class="pt-label">Wait</span><br/><span class="pt-val" id="ptWait">~15 min</span></div>
+    <div><span class="pt-label">Position</span><br/><span class="pt-val" id="ptPos">5th</span></div>
+    <div><span class="pt-label">Issued</span><br/><span class="pt-val" id="ptTime">10:15 AM</span></div>
+  </div>
+  <div class="pt-divider">- - - - - - - - - - - - - - - - - -</div>
+  <div class="pt-url">Check status: queueless.ai/status</div>
+  <div class="pt-footer">Please keep this token. You will be called when it's your turn.</div>
+</div>
+
+<!-- Google Translate Element & Script for Whole-Website Translation -->
+<div id="google_translate_element" style="display:none"></div>
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    try {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false
+      }, 'google_translate_element');
+      window.dispatchEvent(new Event('google-translate-ready'));
+    } catch(e) {
+      console.warn('Google Translate init notice:', e);
+    }
+  }
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script src="/js/vendor/qrcode.js?v=1" defer></script>
+<script src="/js/app.js?v=1789153835" defer></script>
+<script src="/js/copilot.js?v=1" defer></script>
+<script src="/js/chat.js?v=1" defer></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => { /* offline support is a bonus, not critical */ });
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+QueueLess AI
+Virtual queue management for hospitals, banks, restaurants, colleges & government offices.
+
+Website
+https://queueless.ai
+
+Contact
+hello@queueless.ai
+
+Technology
+- Static HTML, CSS and JavaScript
+- Client-side i18n (English + regional languages via Google Translate widget)
+- Simulated live-queue demo (front-end only prototype, built for a hackathon)
